@@ -217,7 +217,7 @@ function buildBoard(){
   <rect width="990" height="680" rx="24" fill="#5c3317" filter="url(#g1)"/>
   <rect x="5" y="5" width="980" height="670" rx="20" fill="none" stroke="#f0c890" stroke-opacity=".2" stroke-width="2"/>`;
   for(const x of[30,474])s+=`<rect x="${x}" y="30" width="384" height="620" fill="#c28f57" filter="url(#g2)"/>`;
-  s+=`<g filter="url(#g2)">`;for(let i=0;i<24;i++)s+=tri(i,`fill="url(#${i%2?'pl':'pd'})"`);s+=`</g>`;
+  s+=`<g>`;for(let i=0;i<24;i++)s+=tri(i,`fill="url(#${i%2?'pl':'pd'})"`);s+=`</g>`;
   for(const x of[30,474])s+=`<rect x="${x}" y="30" width="384" height="620" fill="url(#vg)"/><rect x="${x}" y="30" width="384" height="620" fill="url(#vh)"/><rect x="${x}" y="30" width="384" height="620" fill="none" stroke="#2a1408" stroke-width="3"/>`;
   s+=`<rect x="414" y="22" width="60" height="636" fill="#4b2911" filter="url(#g1)"/><rect x="414" y="22" width="60" height="636" fill="url(#vh)"/>
   <rect x="422" y="300" width="44" height="80" rx="5" fill="url(#br)" stroke="#5a3a0e"/><circle cx="444" cy="318" r="3" fill="#6b4512"/><circle cx="444" cy="362" r="3" fill="#6b4512"/>
