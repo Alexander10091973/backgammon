@@ -376,7 +376,9 @@ function render(){
   $('undo').disabled=!(human()&&G.phase==='move'&&undo.length&&!rolling);
   $('status').textContent=st;
   kick();
+  save();
 }
+function save(){try{localStorage.setItem('bg-holz-save',JSON.stringify({G,ck,seqN,mode,level,score,undo}));}catch(e){}}
 
 /* ---------- Eingaben ---------- */
 function onLoc(loc){
@@ -426,7 +428,8 @@ const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--ds
 ro.observe($('board'));
 buildBoard();
 function boot(d){
-  if(d&&d.G){({G,ck,seqN,mode,level,score}=d);undo=d.undo||[];if(G.phase==='roll'||G.phase==='move'){}computeLegal();autoSel();render();}
+  if(!d||!d.G){try{d=JSON.parse(localStorage.getItem('bg-holz-save')||'null');}catch(e){d=null;}if(d&&d.G?.phase==='over')d=null;}
+  if(d&&d.G){({G,ck,seqN,mode,level,score}=d);undo=d.undo||[];computeLegal();autoSel();render();}
   else{newGame();render();showMenu(false);}
 }
 const hot=window.claude?.hot;
