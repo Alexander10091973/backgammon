@@ -4,9 +4,12 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
     private WebView web;
@@ -14,8 +17,17 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(0xFF22150C);
-        getWindow().setNavigationBarColor(0xFF140B05);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF22150C);
+        // Neuere Android-Versionen zeichnen randlos: Platz für Status- und Navigationsleiste lassen.
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
+                        in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                return in.consumeSystemWindowInsets();
+            }
+        });
         web = new WebView(this);
         web.setBackgroundColor(0xFF22150C);
         WebSettings s = web.getSettings();
@@ -30,7 +42,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
         web.loadUrl("file:///android_asset/index.html");
     }
 
