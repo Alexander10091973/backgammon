@@ -66,11 +66,26 @@ main{max-width:1140px;margin:0 auto;padding:4px 12px 24px}
 @media(max-width:640px){.panel{grid-template-columns:1fr 1fr;margin-top:24px}.mid{grid-column:1/-1;order:3}.pl strong{font-size:24px}}
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,5,2,.62);backdrop-filter:blur(3px);z-index:9;padding:16px}
 .modal[hidden]{display:none}
-.card{width:min(100%,440px);padding:24px;border-radius:18px;background:linear-gradient(#5a3820,#3a2312);border:1px solid #1a0d05;box-shadow:inset 0 1px 0 rgba(255,220,170,.18),0 24px 60px rgba(0,0,0,.6)}
+.card{width:min(100%,560px);max-height:calc(100svh - 32px);overflow:auto;padding:24px;border-radius:18px;background:linear-gradient(#5a3820,#3a2312);border:1px solid #1a0d05;box-shadow:inset 0 1px 0 rgba(255,220,170,.18),0 24px 60px rgba(0,0,0,.6)}
 .card h2{font:800 32px/1.05 Alegreya,serif;margin:0 0 8px;color:#f6dfb0}
 .card p{margin:0 0 18px;color:var(--mut)}
 #mBtns{display:grid;gap:10px}
-#mBtns button{width:100%;min-height:50px;font-size:16px}
+#mBtns>button{width:100%;min-height:50px;font-size:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row label{flex:1 1 140px;font-weight:700}
+select,input{font:16px "Nunito Sans",sans-serif;min-height:44px;border-radius:10px;border:1px solid #1a0d05;background:#f4e8d2;color:#2a1708;padding:0 10px;flex:2 1 180px}
+select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offset:1px}
+.err{color:#ffb38a;font-size:14px;min-height:1.2em;margin:0}
+.res h3{font:800 20px/1.1 Alegreya,serif;margin:18px 0 8px;color:#f6dfb0}
+.res table{width:100%;border-collapse:collapse;font-size:15px}
+.res th,.res td{padding:7px 6px;border-bottom:1px solid rgba(255,220,170,.14);text-align:start}
+.res th{color:var(--mut);font-weight:600;font-size:13px}
+.res td.n,.res th.n{text-align:end;font-variant-numeric:tabular-nums}
+.res .empty{color:var(--mut)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,220,170,.14)}
+.vs b:last-of-type{text-align:end}
+.vs span{font:800 22px/1 Alegreya,serif;font-variant-numeric:lining-nums;color:#f6dfb0;text-align:center}
+.vs small{grid-column:1/-1;color:var(--mut);text-align:center;font-size:13px;margin-top:-4px}
 .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
 @media(prefers-reduced-motion:reduce){.cube,.ck{transition-duration:.15s}.die.thrown,.pulse,#go.hot{animation:none}}
 </style>
@@ -80,6 +95,7 @@ main{max-width:1140px;margin:0 auto;padding:4px 12px 24px}
   <h1>Backgammon</h1>
   <span id="mode"></span>
   <button id="snd" class="ghost" aria-label="Ton an oder aus">Ton an</button>
+  <button id="stats" class="ghost">Ergebnisse</button>
   <button id="menu" class="ghost">Neues Spiel</button>
 </header>
 <main>
@@ -241,10 +257,15 @@ function spot(loc,c,k,n){
 const pos=()=>({b:G.b,bar:G.bar,off:G.off});
 const rem=()=>G.roll.filter((v,i)=>!G.used[i]);
 const human=()=>mode==='pvp'||G.turn===0;
-const name=p=>mode==='bot'?(p?'Bot':'Du'):(p?'Schwarz':'Weiß');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('bg-holz-'+k)||'null');localStorage.setItem('bg-holz-'+k,JSON.stringify(v));}catch(e){return null;}};
+let players=LS('players')||[],results=LS('results')||[];
+const pname=id=>id==='bot:easy'?'Bot Leicht':id==='bot:hard'?'Bot Stark':(players.find(x=>x.id===id)?.name||null);
+const name=p=>pname(G?.pl?.[p])||(mode==='bot'?(p?'Bot':'Du'):(p?'Schwarz':'Weiß'));
+let pids=[null,null];
 function newGame(){
   const P=BG.init();
-  G={b:P.b,bar:P.bar,off:P.off,turn:0,phase:'open',roll:[],used:[],dview:null,msg:'',id:(G?.id||0)+1};
+  G={b:P.b,bar:P.bar,off:P.off,turn:0,phase:'open',roll:[],used:[],dview:null,msg:'',id:(G?.id||0)+1,pl:pids.slice()};
   ck=[];seqN=0;
   P.b.forEach((v,i)=>{for(let k=0;k<Math.abs(v);k++)ck.push({c:v>0?0:1,loc:i,s:++seqN});});
   ck.sort((a,b)=>a.c-b.c);
@@ -269,7 +290,9 @@ function doMove(m,rec){
 function win(p){
   const l=1-p;let pts=1;
   if(G.off[l]===0){pts=2;if(G.bar[l]||[...Array(6)].some((_,i)=>BG.cnt(pos(),l,p?18+i:i)))pts=3;}
-  score[p]+=pts;G.phase='over';G.winner=p;G.pts=pts;legal=[];sel=null;undo=[];
+  score[p]+=pts;
+  if(G.pl&&G.pl[0]&&G.pl[1]){results.push({t:Date.now(),m:mode,w:G.pl[p],l:G.pl[l],pts});LS('results',results);}
+  G.phase='over';G.winner=p;G.pts=pts;legal=[];sel=null;undo=[];
   render();
   setTimeout(()=>{if(G.phase==='over')showOver();},700);
 }
@@ -289,7 +312,7 @@ function roll(){
 function settle(vals){
   if(G.phase==='open'){
     if(vals[0]===vals[1]){G.msg=`Gleichstand (${vals[0]}:${vals[1]}) – noch einmal würfeln.`;render();return;}
-    G.turn=vals[0]>vals[1]?0:1;G.msg=`${name(G.turn)} ${mode==='bot'&&!G.turn?'beginnst':'beginnt'} mit ${vals[0]} und ${vals[1]}.`;
+    G.turn=vals[0]>vals[1]?0:1;G.msg=`${name(G.turn)} beginnt mit ${vals[0]} und ${vals[1]}.`;
   }
   G.roll=vals.slice();G.used=vals.map(()=>false);G.phase='move';undo=[];
   computeLegal();autoSel();render();
@@ -355,14 +378,14 @@ function render(){
   drawDice(false);
   const P=pos();
   for(const q of[0,1]){
-    $('n'+q).textContent=name(q)+(mode==='bot'?(q?' (Schwarz)':' (Weiß)'):'');
+    $('n'+q).textContent=name(q)+(q?' (Schwarz)':' (Weiß)');
     $('s'+q).textContent=`Pips ${BG.pips(P,q)} · abgetragen ${G.off[q]}`;
     $('sc'+q).textContent=score[q];
     $('pl'+q).classList.toggle('on',G.phase!=='open'&&G.phase!=='over'&&G.turn===q);
   }
   $('mode').textContent=mode==='bot'?`Gegen den Bot · ${level==='easy'?'Leicht':'Stark'}`:'2 Spieler an einem Gerät';
   const go=$('go');let label='Würfeln',en=false,hot=false,st='';
-  const who=mode==='bot'?'Du bist':`${name(p)} ist`;
+  const who=`${name(p)} ist`;
   if(G.phase==='open'){st=G.msg||'Eröffnungswurf: Jede Seite würfelt einen Würfel, die höhere Zahl beginnt.';en=!rolling;hot=en;}
   else if(G.phase==='roll'){if(human()){st=`${who} am Zug – würfeln.`;en=!rolling;hot=en;}else st='Bot würfelt …';if(rolling)st='Würfel rollen …';}
   else if(G.phase==='move'){
@@ -371,7 +394,7 @@ function render(){
     else{label='Zug beenden';
       if(legal.length)st=(G.msg?G.msg+' ':'')+(sel===null?'Stein wählen, der ziehen soll.':'Leuchtendes Zielfeld antippen.');
       else{st=rem().length?'Kein Zug mehr möglich – Zug beenden.':'Alle Würfel gesetzt – Zug beenden.';en=true;hot=true;}}
-  }else if(G.phase==='over'){label='Nächstes Spiel';en=true;st=`${name(G.winner)} ${mode==='bot'&&!G.winner?'hast':'hat'} gewonnen.`;}
+  }else if(G.phase==='over'){label='Nächstes Spiel';en=true;st=`${name(G.winner)} hat gewonnen.`;}
   go.textContent=label;go.disabled=!en;go.classList.toggle('hot',hot);
   $('undo').disabled=!(human()&&G.phase==='move'&&undo.length&&!rolling);
   $('status').textContent=st;
@@ -396,6 +419,7 @@ $('go').addEventListener('click',()=>{
 });
 $('undo').addEventListener('click',()=>{if(!undo.length)return;const d=JSON.parse(undo.pop());G=d.G;ck=d.ck;seqN=d.seqN;computeLegal();autoSel();render();});
 $('menu').addEventListener('click',()=>showMenu(true));
+$('stats').addEventListener('click',showStats);
 $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=sound?'Ton an':'Ton aus';if(sound)unlockAudio();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&G)closeModal();});
 
@@ -406,16 +430,70 @@ function modal(t,p,btns,h=''){
   $('modal').hidden=false;$('mBtns').firstChild.focus();
 }
 function closeModal(){$('modal').hidden=true;}
-function start(m,l){unlockAudio();if(m!==mode||l!==level)score=[0,0];mode=m;level=l;newGame();render();}
+function start(m,l,ids){unlockAudio();if(m!==mode||l!==level||ids.join()!==pids.join())score=[0,0];mode=m;level=l;pids=ids.slice();LS('last',{m,l,ids});newGame();render();}
+function setup(m,l){
+  const pvp=m==='pvp',last=LS('last')||{},prev=last.ids||[];
+  $('mT').textContent=pvp?'Wer spielt?':'Wer spielt gegen den Bot?';
+  $('mP').textContent=pvp?'Wähle beide Spieler oder lege neue an. Die Ergebnisse werden pro Spieler gespeichert.':'Wähle deinen Spieler oder lege einen neuen an. Die Ergebnisse werden gespeichert.';
+  $('mH').textContent='';
+  const sides=pvp?[0,1]:[0];
+  const opts=sel=>`<option value="">Spieler wählen …</option>`+players.map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('');
+  const box=$('mBtns');
+  box.innerHTML=sides.map(i=>`<div class="row"><label for="ps${i}">${i?'Schwarz':'Weiß'}</label><select id="ps${i}">${opts(players.some(x=>x.id===prev[i])?prev[i]:'')}</select></div>`).join('')+
+   `<div class="row"><input id="pn" maxlength="24" placeholder="Neuer Spieler: Name" aria-label="Name für neuen Spieler" autocomplete="off"><button id="pa" class="ghost">Anlegen</button></div><p class="err" id="pe"></p>
+   <button id="pgo">Spiel starten</button><button id="pbk" class="ghost">Zurück</button>`;
+  const err=t=>$('pe').textContent=t;
+  const add=()=>{const n=$('pn').value.trim().replace(/\s+/g,' ');
+    if(!n)return err('Bitte einen Namen eingeben.');
+    if(/^bot/i.test(n))return err('Dieser Name ist für den Bot reserviert.');
+    if(players.some(x=>x.name.toLowerCase()===n.toLowerCase()))return err('Diesen Namen gibt es schon.');
+    const id='p'+Date.now().toString(36)+Math.floor(Math.random()*1e4);players.push({id,name:n});LS('players',players);
+    const cur=sides.map(i=>$('ps'+i).value),slot=sides.find(i=>!cur[i]);
+    sides.forEach(i=>$('ps'+i).innerHTML=opts(i===slot?id:cur[i]));
+    $('pn').value='';err(`${n} wurde angelegt.`);};
+  $('pa').onclick=add;$('pn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};
+  $('pgo').onclick=()=>{const ids=sides.map(i=>$('ps'+i).value);
+    if(ids.some(x=>!x))return err(players.length?'Bitte für jede Seite einen Spieler wählen.':'Lege zuerst einen Spieler an.');
+    if(pvp&&ids[0]===ids[1])return err('Bitte zwei verschiedene Spieler wählen.');
+    closeModal();start(m,l,pvp?ids:[ids[0],'bot:'+l]);};
+  $('pbk').onclick=()=>showMenu(!!G&&G.phase!=='open');
+  $('modal').hidden=false;(players.length?$('ps0'):$('pn')).focus();
+}
+function stats(){
+  const S=new Map(),P=new Map();
+  for(const r of results){
+    for(const [id,w] of [[r.w,1],[r.l,0]]){const x=S.get(id)||{g:0,w:0,p:0};x.g++;x.w+=w;x.p+=w?r.pts:0;S.set(id,x);}
+    const k=[r.w,r.l].sort().join('|'),x=P.get(k)||{a:[r.w,r.l].sort(),w:{},p:{},g:0};x.g++;x.w[r.w]=(x.w[r.w]||0)+1;x.p[r.w]=(x.p[r.w]||0)+r.pts;P.set(k,x);
+  }
+  return{S,P};
+}
+function showStats(){
+  const {S,P}=stats();
+  const nm=id=>esc(pname(id)||'Gelöschter Spieler');
+  const rows=[...S.entries()].sort((a,b)=>b[1].w-a[1].w||b[1].p-a[1].p).map(([id,x])=>`<tr><td>${nm(id)}</td><td class="n">${x.g}</td><td class="n">${x.w}</td><td class="n">${x.g-x.w}</td><td class="n">${x.g?Math.round(x.w/x.g*100):0} %</td><td class="n">${x.p}</td></tr>`).join('');
+  const vs=[...P.values()].sort((a,b)=>b.g-a.g).map(x=>{const [a,b]=x.a;return `<div class="vs"><b>${nm(a)}</b><span>${x.w[a]||0} : ${x.w[b]||0}</span><b>${nm(b)}</b><small>${x.g} ${x.g===1?'Spiel':'Spiele'} · Punkte ${x.p[a]||0} : ${x.p[b]||0}</small></div>`;}).join('');
+  const kind=['','Sieg','Gammon','Backgammon'];
+  const fmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const lastG=results.slice(-12).reverse().map(r=>`<tr><td>${fmt(r.t)}</td><td>${nm(r.w)} schlägt ${nm(r.l)}</td><td class="n">${kind[r.pts]} (${r.pts})</td></tr>`).join('');
+  $('mT').textContent='Ergebnisse';
+  $('mP').textContent=results.length?`${results.length} ${results.length===1?'Spiel':'Spiele'} gespeichert, auf diesem Gerät.`:'Noch keine Spiele gespeichert. Sobald eine Partie mit Spielernamen zu Ende ist, steht sie hier.';
+  $('mH').textContent='';
+  $('mBtns').innerHTML=`<div class="res">${results.length?`<h3>Rangliste</h3><div class="scroll"><table><thead><tr><th>Spieler</th><th class="n">Spiele</th><th class="n">Siege</th><th class="n">Niederl.</th><th class="n">Quote</th><th class="n">Punkte</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3>Direktvergleich</h3>${vs}<h3>Letzte Spiele</h3><div class="scroll"><table><tbody>${lastG}</tbody></table></div>`:''}</div>
+   <button id="sx">Schließen</button>${results.length?'<button id="sr" class="ghost">Alle Ergebnisse löschen</button>':''}`;
+  $('sx').onclick=closeModal;
+  const sr=$('sr');if(sr)sr.onclick=()=>{if(sr.dataset.c){results=[];LS('results',results);showStats();}else{sr.dataset.c=1;sr.textContent='Wirklich alle löschen? Nochmal tippen';}};
+  $('modal').hidden=false;$('sx').focus();
+}
 function showMenu(canResume){
-  const b=[{l:'Gegen den Bot · Leicht',f:()=>start('bot','easy')},{l:'Gegen den Bot · Stark',f:()=>start('bot','hard')},{l:'2 Spieler an einem Gerät',f:()=>start('pvp','hard')}];
+  const b=[{l:'Gegen den Bot · Leicht',f:()=>setup('bot','easy')},{l:'Gegen den Bot · Stark',f:()=>setup('bot','hard')},{l:'2 Spieler an einem Gerät',f:()=>setup('pvp','hard')},{l:'Ergebnisse ansehen',ghost:true,f:showStats}];
   if(canResume)b.push({l:'Weiterspielen',ghost:true,f:()=>{}});
   modal('Neues Spiel','Wähle, gegen wen du spielst.',b,'So geht’s: Würfeln, einen leuchtenden Stein antippen, dann das Zielfeld. Weiß zieht von 24 nach 1 und trägt rechts unten ab, Schwarz umgekehrt. Wer zuerst alle 15 Steine abträgt, gewinnt.');
 }
 function showOver(){
   const kind=['','Einfacher Sieg – 1 Punkt.','Gammon – 2 Punkte!','Backgammon – 3 Punkte!'][G.pts];
-  const t=mode==='bot'?(G.winner?'Der Bot gewinnt':'Du gewinnst!'):`${name(G.winner)} gewinnt!`;
-  modal(t,`${kind} Stand ${score[0]} : ${score[1]}.`,[{l:'Nächstes Spiel',f:()=>{newGame();render();}},{l:'Menü',ghost:true,f:()=>showMenu(false)}]);
+  const t=`${name(G.winner)} gewinnt!`;
+  modal(t,`${kind} Stand ${score[0]} : ${score[1]}.`,[{l:'Nächstes Spiel',f:()=>{newGame();render();}},{l:'Ergebnisse ansehen',ghost:true,f:showStats},{l:'Menü',ghost:true,f:()=>showMenu(false)}]);
 }
 
 /* ---------- Ton ---------- */
@@ -429,7 +507,7 @@ ro.observe($('board'));
 buildBoard();
 function boot(d){
   if(!d||!d.G){try{d=JSON.parse(localStorage.getItem('bg-holz-save')||'null');}catch(e){d=null;}if(d&&d.G?.phase==='over')d=null;}
-  if(d&&d.G){({G,ck,seqN,mode,level,score}=d);undo=d.undo||[];computeLegal();autoSel();render();}
+  if(d&&d.G){({G,ck,seqN,mode,level,score}=d);pids=G.pl||[null,null];undo=d.undo||[];computeLegal();autoSel();render();}
   else{newGame();render();showMenu(false);}
 }
 const hot=window.claude?.hot;
