@@ -22,3 +22,7 @@ Bricht die Verbindung ab, kann man mit *Neu verbinden* wieder in denselben Raum.
 
 Technik: direkte Verbindung von Gerät zu Gerät (WebRTC), vermittelt über den kostenlosen PeerJS-Server (PeerJS 1.5.5 ist eingebettet).
 Kein eigener Server nötig.
+
+## Lizenzen
+
+Würfelgeräusche: „Casino Audio“ von Kenney (www.kenney.nl), Lizenz CC0 (Public Domain), eingebettet in `web/index.html`.
