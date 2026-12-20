@@ -1,6 +1,7 @@
 # Backgammon im Holzlook
 
-- `web/index.html`: das komplette Spiel in einer Datei (gegen Bot Leicht/Stark oder 2 Spieler an einem Gerät). Einfach im Browser öffnen.
+- `web/index.html`: das komplette Spiel in einer Datei (gegen Bot Leicht/Stark, 2 Spieler an einem Gerät oder online). Einfach im Browser öffnen.
+- Online spielen: **https://alexander10091973.github.io/backgammon/** (wird bei jedem Push auf `main` per GitHub Actions veröffentlicht).
 - `android/`: schlanke WebView-App, die `web/index.html` lädt. Bauen auf Debian/Ubuntu:
   `apt install android-sdk-build-tools android-sdk-platform-23 dalvik-exchange apksigner zipalign` und dann `android/build.sh`.
   Ergebnis: `android/build/Backgammon.apk`. Der Signierschlüssel wird beim ersten Build erzeugt und nicht eingecheckt.
@@ -11,3 +12,13 @@ Das Spiel kann Deutsch, Englisch und Italienisch (Umschalter oben rechts und im 
 Neue Sprache: in `web/index.html` im Objekt `I18N` einen Block wie `en:{...}` kopieren, das Kürzel ändern (z. B. `fr`)
 und die Texte übersetzen. `name`, `short` und `loc` (Datumsformat, z. B. `fr-FR`) setzen. Fehlende Texte fallen auf Deutsch zurück;
 Auswahlliste und Menü-Knöpfe erscheinen automatisch.
+
+## Online-Modus
+
+Menü → *Online spielen* → *Raum eröffnen*. Es gibt einen 5-stelligen Raumcode, einen Spieler-Link und einen Zuschauer-Link.
+Wer den Raum eröffnet, spielt Weiß; wer den Spieler-Link öffnet, spielt Schwarz. Beliebig viele weitere können über den
+Zuschauer-Link (oder wenn beide Plätze belegt sind) nur zuschauen. Das Gerät, das den Raum eröffnet hat, muss die Seite offen lassen.
+Bricht die Verbindung ab, kann man mit *Neu verbinden* wieder in denselben Raum.
+
+Technik: direkte Verbindung von Gerät zu Gerät (WebRTC), vermittelt über den kostenlosen PeerJS-Server (PeerJS 1.5.5 ist eingebettet).
+Kein eigener Server nötig.
