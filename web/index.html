@@ -36,12 +36,7 @@ main{max-width:1140px;margin:0 auto;padding:4px 12px 24px}
 .die.used{opacity:.38;filter:grayscale(.6)}
 .sh{position:absolute;inset:14% -6% -12% 14%;background:rgba(20,8,0,.55);border-radius:22%;filter:blur(calc(var(--ds)*.09))}
 .cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.25,1)}
-.face{position:absolute;inset:0;border-radius:16%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.c0 .face{background:radial-gradient(circle at 30% 25%,#fffdf6,#efe2c6 70%,#d7c29b);box-shadow:inset 0 0 calc(var(--ds)*.12) rgba(110,70,20,.35)}
-.c1 .face{background:radial-gradient(circle at 30% 25%,#8a4a2a,#4c2413 70%,#2a1208);box-shadow:inset 0 0 calc(var(--ds)*.12) rgba(0,0,0,.5)}
-.face i{display:block;width:72%;height:72%;margin:auto;border-radius:50%}
-.c0 .face i.p{background:radial-gradient(circle at 40% 35%,#5a3a26,#120803)}
-.c1 .face i.p{background:radial-gradient(circle at 40% 35%,#fff7e4,#d9c49c)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face svg{display:block;width:100%;height:100%;overflow:visible}
 .f1{transform:translateZ(calc(var(--ds)/2))}
 .f6{transform:rotateY(180deg) translateZ(calc(var(--ds)/2))}
 .f3{transform:rotateY(90deg) translateZ(calc(var(--ds)/2))}
@@ -247,6 +242,11 @@ function buildBoard(){
   let s=`<defs>${grain('g1','0.004 0.09',4,.14,.07,.02,2.4,-.95)}${grain('g2','0.003 0.07',11,.38,.2,.07,2.1,-.85)}
   <radialGradient id="cw" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#ecdcbc"/><stop offset="1" stop-color="#b8986a"/></radialGradient>
   <radialGradient id="cb" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#8f4e2e"/><stop offset=".5" stop-color="#4a2414"/><stop offset="1" stop-color="#1c0b04"/></radialGradient>
+  <filter id="dsd" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#1a0c04" flood-opacity=".3"/></filter>
+  <radialGradient id="dw" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#efe2c6"/><stop offset="1" stop-color="#d7c29b"/></radialGradient>
+  <radialGradient id="dk" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#8a4a2a"/><stop offset=".7" stop-color="#4c2413"/><stop offset="1" stop-color="#2a1208"/></radialGradient>
+  <radialGradient id="ew" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#5a3a26"/><stop offset="1" stop-color="#120803"/></radialGradient>
+  <radialGradient id="ek" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff7e4"/><stop offset="1" stop-color="#d9c49c"/></radialGradient>
   <linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83301b"/><stop offset="1" stop-color="#561a0d"/></linearGradient>
   <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dfb8"/><stop offset="1" stop-color="#d6b680"/></linearGradient>
   <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8c"/><stop offset=".5" stop-color="#c08d33"/><stop offset="1" stop-color="#7a5518"/></linearGradient>
@@ -432,14 +432,16 @@ function kick(){if(mode==='bot'&&G.turn===1&&(G.phase==='roll'||G.phase==='move'
 /* ---------- Darstellung ---------- */
 const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const ORI={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
-const faceHTML=v=>`<div class="face f${v}">${Array.from({length:9},(_,i)=>`<i class="${FACES[v].includes(i)?'p':''}"></i>`).join('')}</div>`;
+/* Würfelflächen als SVG mit Filter: der Dunkelmodus mancher Handy-Browser (z. B. Samsung Internet) dunkelt CSS-Hintergründe und flache SVG-Flächen ab, gefilterte SVG-Gruppen (wie die Steine) aber nicht */
+const PC=[25.3,50,74.7];
+const faceHTML=(v,c)=>`<div class="face f${v}"><svg viewBox="0 0 100 100"><g filter="url(#dsd)"><rect width="100" height="100" rx="16" fill="url(#d${c?'k':'w'})" stroke="${c?'#1a0904':'#b39669'}" stroke-width="2"/>${FACES[v].map(i=>`<circle cx="${PC[i%3]}" cy="${PC[Math.floor(i/3)]}" r="8.9" fill="url(#e${c?'k':'w'})"/>`).join('')}</g></svg></div>`;
 const cubeT=(v,r)=>`rotateZ(${r[2]}deg) rotateX(${ORI[v][0]+r[0]*360}deg) rotateY(${ORI[v][1]+r[1]*360}deg)`;
 function drawDice(anim){
   const d=G.dview,box=$('dice');
   if(!d){box.innerHTML='';diceSig='';return;}
   const sig=JSON.stringify(d);
   if(sig!==diceSig||anim){
-    box.innerHTML=d.vals.map((v,i)=>`<div class="die c${d.cols[i]}" style="left:${d.xs[i]}%;top:${d.ys[i]}%"><div class="sh"></div><div class="cube">${[1,2,3,4,5,6].map(faceHTML).join('')}</div></div>`).join('');
+    box.innerHTML=d.vals.map((v,i)=>`<div class="die c${d.cols[i]}" style="left:${d.xs[i]}%;top:${d.ys[i]}%"><div class="sh"></div><div class="cube">${[1,2,3,4,5,6].map(f=>faceHTML(f,d.cols[i])).join('')}</div></div>`).join('');
     const ds=[...box.children];
     ds.forEach((el,i)=>{const c=el.lastChild;
       if(anim){c.style.transition='none';c.style.transform=`rotateZ(0deg) rotateX(${Math.random()*360}deg) rotateY(${Math.random()*360}deg)`;el.style.setProperty('--tx',(d.cols[i]?-1:1)*(150+Math.random()*90)+'%');el.style.setProperty('--ty',(Math.random()*160-80)+'%');}
