@@ -36,7 +36,7 @@ main{max-width:1140px;margin:0 auto;padding:4px 12px 24px}
 .die.used{opacity:.38;filter:grayscale(.6)}
 .sh{position:absolute;inset:14% -6% -12% 14%;background:rgba(20,8,0,.55);border-radius:22%;filter:blur(calc(var(--ds)*.09))}
 .cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.25,1)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face svg{display:block;width:100%;height:100%;overflow:visible}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
 .f1{transform:translateZ(calc(var(--ds)/2))}
 .f6{transform:rotateY(180deg) translateZ(calc(var(--ds)/2))}
 .f3{transform:rotateY(90deg) translateZ(calc(var(--ds)/2))}
@@ -434,7 +434,17 @@ const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const ORI={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
 /* Würfelflächen als SVG mit Filter: der Dunkelmodus mancher Handy-Browser (z. B. Samsung Internet) dunkelt CSS-Hintergründe und flache SVG-Flächen ab, gefilterte SVG-Gruppen (wie die Steine) aber nicht */
 const PC=[25.3,50,74.7];
-const faceHTML=(v,c)=>`<div class="face f${v}"><svg viewBox="0 0 100 100"><g filter="url(#dsd)"><rect width="100" height="100" rx="16" fill="url(#d${c?'k':'w'})" stroke="${c?'#f0d29a':'#b39669'}" stroke-width="${c?4:2}"/>${FACES[v].map(i=>`<circle cx="${PC[i%3]}" cy="${PC[Math.floor(i/3)]}" r="8.9" fill="url(#e${c?'k':'w'})"/>`).join('')}</g></svg></div>`;
+/* Würfelflächen als PNG-Bilder (einmal per Canvas gemalt): Bilder lässt der Dunkelmodus von Handy-Browsern in Ruhe,
+   CSS-Flächen und kleine SVGs färbt er dagegen dunkel. */
+const FACEPNG=[0,1].map(k=>{const out={},N=128,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
+  const grad=(cx,cy,r,st)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);st.forEach(([o,c])=>g.addColorStop(o,c));return g;};
+  const body=k?[[0,'#c27a45'],[.7,'#94512a'],[1,'#6a3519']]:[[0,'#fffdf6'],[.7,'#efe2c6'],[1,'#d7c29b']],pip=k?[[0,'#fffbf0'],[1,'#ecdcb8']]:[[0,'#5a3a26'],[1,'#120803']];
+  for(let v=1;v<=6;v++){x.clearRect(0,0,N,N);const lw=k?5:2.5,r=N*.16;
+    x.beginPath();if(x.roundRect)x.roundRect(lw/2,lw/2,N-lw,N-lw,r);else{const a=lw/2,e=N-lw/2;x.moveTo(a+r,a);x.arcTo(e,a,e,e,r);x.arcTo(e,e,a,e,r);x.arcTo(a,e,a,a,r);x.arcTo(a,a,e,a,r);x.closePath();}x.fillStyle=grad(N*.3,N*.25,N*1.05,body);x.fill();x.lineWidth=lw;x.strokeStyle=k?'#f0d29a':'#b39669';x.stroke();
+    for(const j of FACES[v]){const cx=PC[j%3]/100*N,cy=PC[Math.floor(j/3)]/100*N,rr=N*.089;x.beginPath();x.arc(cx,cy,rr,0,Math.PI*2);x.fillStyle=grad(cx-rr*.2,cy-rr*.3,rr*1.3,pip);x.fill();}
+    out[v]=cv.toDataURL('image/png');}
+  return out;});
+const faceHTML=(v,c)=>`<div class="face f${v}"><img src="${FACEPNG[c][v]}" alt="" draggable="false"></div>`;
 const cubeT=(v,r)=>`rotateZ(${r[2]}deg) rotateX(${ORI[v][0]+r[0]*360}deg) rotateY(${ORI[v][1]+r[1]*360}deg)`;
 function drawDice(anim){
   const d=G.dview,box=$('dice');
