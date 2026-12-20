@@ -244,9 +244,9 @@ function buildBoard(){
   <radialGradient id="cb" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#8f4e2e"/><stop offset=".5" stop-color="#4a2414"/><stop offset="1" stop-color="#1c0b04"/></radialGradient>
   <filter id="dsd" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#1a0c04" flood-opacity=".3"/></filter>
   <radialGradient id="dw" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#efe2c6"/><stop offset="1" stop-color="#d7c29b"/></radialGradient>
-  <radialGradient id="dk" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#8a4a2a"/><stop offset=".7" stop-color="#4c2413"/><stop offset="1" stop-color="#2a1208"/></radialGradient>
+  <radialGradient id="dk" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#c27a45"/><stop offset=".7" stop-color="#94512a"/><stop offset="1" stop-color="#6a3519"/></radialGradient>
   <radialGradient id="ew" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#5a3a26"/><stop offset="1" stop-color="#120803"/></radialGradient>
-  <radialGradient id="ek" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff7e4"/><stop offset="1" stop-color="#d9c49c"/></radialGradient>
+  <radialGradient id="ek" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fffbf0"/><stop offset="1" stop-color="#ecdcb8"/></radialGradient>
   <linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83301b"/><stop offset="1" stop-color="#561a0d"/></linearGradient>
   <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dfb8"/><stop offset="1" stop-color="#d6b680"/></linearGradient>
   <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8c"/><stop offset=".5" stop-color="#c08d33"/><stop offset="1" stop-color="#7a5518"/></linearGradient>
@@ -434,7 +434,7 @@ const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const ORI={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
 /* Würfelflächen als SVG mit Filter: der Dunkelmodus mancher Handy-Browser (z. B. Samsung Internet) dunkelt CSS-Hintergründe und flache SVG-Flächen ab, gefilterte SVG-Gruppen (wie die Steine) aber nicht */
 const PC=[25.3,50,74.7];
-const faceHTML=(v,c)=>`<div class="face f${v}"><svg viewBox="0 0 100 100"><g filter="url(#dsd)"><rect width="100" height="100" rx="16" fill="url(#d${c?'k':'w'})" stroke="${c?'#1a0904':'#b39669'}" stroke-width="2"/>${FACES[v].map(i=>`<circle cx="${PC[i%3]}" cy="${PC[Math.floor(i/3)]}" r="8.9" fill="url(#e${c?'k':'w'})"/>`).join('')}</g></svg></div>`;
+const faceHTML=(v,c)=>`<div class="face f${v}"><svg viewBox="0 0 100 100"><g filter="url(#dsd)"><rect width="100" height="100" rx="16" fill="url(#d${c?'k':'w'})" stroke="${c?'#f0d29a':'#b39669'}" stroke-width="${c?4:2}"/>${FACES[v].map(i=>`<circle cx="${PC[i%3]}" cy="${PC[Math.floor(i/3)]}" r="8.9" fill="url(#e${c?'k':'w'})"/>`).join('')}</g></svg></div>`;
 const cubeT=(v,r)=>`rotateZ(${r[2]}deg) rotateX(${ORI[v][0]+r[0]*360}deg) rotateY(${ORI[v][1]+r[1]*360}deg)`;
 function drawDice(anim){
   const d=G.dview,box=$('dice');
