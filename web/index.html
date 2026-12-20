@@ -92,6 +92,28 @@ select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offse
 a.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;padding:0 14px;font-weight:700;color:#2a1708;background:linear-gradient(#f5d58a,#d39a3a 60%,#a8721f);border:1px solid #6e4710;text-decoration:none;overflow-wrap:anywhere;text-align:center}.sub{margin:6px 0 0!important;color:var(--mut)}
 #mBtns .row input[readonly]{font-size:14px}
 .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
+/* Querformat am Handy: Brett links in voller Höhe, kompakte Leiste rechts */
+@media(orientation:landscape) and (max-height:560px){
+body{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,25vw,250px);grid-template-rows:auto minmax(0,1fr);height:100svh;overflow:hidden}
+main{display:contents}
+header{grid-column:2;grid-row:1;max-width:none;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 0;gap:5px;justify-content:flex-end}
+h1{display:none}
+#mode{flex:1 1 100%;order:9;margin:0;font-size:11px;line-height:1.25;text-align:end}
+header button,#lang{min-height:32px;padding:0 9px;font-size:12px;border-radius:8px;box-shadow:0 2px 0 #1d0f05,0 3px 6px rgba(0,0,0,.3)}
+.stage{grid-column:1;grid-row:1/3;align-self:center;width:min(100% - 16px,calc((100svh - 30px)*1.456));min-width:0;margin:0 auto;padding-inline-start:env(safe-area-inset-left)}
+.tilt{transform:rotateX(9deg);box-shadow:0 8px 0 #2c170a,0 9px 0 #1a0c04,0 18px 30px rgba(0,0,0,.6)}
+.panel{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;gap:6px;margin:0;padding:6px max(8px,env(safe-area-inset-right)) 8px 0}
+.mid{order:0;grid-column:auto}
+.pl{padding:5px 9px;gap:8px;border-radius:10px}
+.pl b{font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{font-size:11px;line-height:1.25}
+.pl strong{font-size:20px}
+.chip{width:22px;height:22px}
+#status{min-height:2.5em;margin:0 0 6px;font-size:13px;line-height:1.25}
+.btns{flex-direction:column;gap:6px}
+#go{order:-1;min-height:54px;font-size:18px}
+#undo{min-height:34px;font-size:13px}
+}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark}}
 @media(prefers-reduced-motion:reduce){.cube,.ck{transition-duration:.15s}.die.thrown,.pulse,#go.hot{animation:none}}
 </style>
