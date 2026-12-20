@@ -6,6 +6,8 @@
 <title>Backgammon</title>
 <meta name="claude:search" content="Ein Backgammon-Spiel im Browser auf einem Holzbrett mit leichtem 3D-Look und animierten Würfeln. Man spielt gegen einen Bot in zwei Stärken oder zu zweit an einem Bildschirm, oder online per Raumcode mit Zuschauern. Steine antippen, leuchtendes Ziel antippen, alle Steine heimbringen und abtragen. Auch bekannt als Tavla, Tavli oder Puff. Sprache umschaltbar: Deutsch, Englisch, Italienisch.">
 <meta name="theme-color" content="#24160d">
+<!-- Das Spiel ist schon dunkel: verhindert, dass Chrome/Samsung-Browser im Dunkelmodus Würfel und Felder automatisch abdunkeln -->
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +97,7 @@ select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offse
 a.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;padding:0 14px;font-weight:700;color:#2a1708;background:linear-gradient(#f5d58a,#d39a3a 60%,#a8721f);border:1px solid #6e4710;text-decoration:none;overflow-wrap:anywhere;text-align:center}.sub{margin:6px 0 0!important;color:var(--mut)}
 #mBtns .row input[readonly]{font-size:14px}
 .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark}}
 @media(prefers-reduced-motion:reduce){.cube,.ck{transition-duration:.15s}.die.thrown,.pulse,#go.hot{animation:none}}
 </style>
 </head>
