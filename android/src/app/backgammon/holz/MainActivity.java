@@ -45,11 +45,33 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         web.loadUrl("file:///android_asset/index.html");
+        hideBars();
     }
 
     @Override
     protected void onPause() { super.onPause(); web.onPause(); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.onResume(); hideBars(); }
+
+    @Override
+    public void onWindowFocusChanged(boolean focus) { super.onWindowFocusChanged(focus); if (focus) hideBars(); }
+
+    // Vollbild: Status- und Navigationsleiste ausblenden, mit Wischen vom Rand kurz wieder einblendbar.
+    @SuppressWarnings("deprecation")
+    private void hideBars() {
+        View d = getWindow().getDecorView();
+        d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            try { // WindowInsetsController (API 30+) per Reflection, da gegen android-23 kompiliert wird
+                Object c = getWindow().getClass().getMethod("getInsetsController").invoke(getWindow());
+                Class<?> t = Class.forName("android.view.WindowInsets$Type");
+                int bars = (Integer) t.getMethod("systemBars").invoke(null);
+                c.getClass().getMethod("setSystemBarsBehavior", int.class).invoke(c, 2);
+                c.getClass().getMethod("hide", int.class).invoke(c, bars);
+            } catch (Exception e) { }
+        }
+    }
 }

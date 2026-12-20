@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 25%,#5a3820 0%,#2a1a0e 55%,#140b05 100%) fixed;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1140px;margin:0 auto;padding:12px 16px 4px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1600px;margin:0 auto;padding:12px 16px 4px}
 h1{font:800 clamp(26px,4vw,40px)/1.05 Alegreya,Georgia,serif;margin:0;color:#f6dfb0;text-shadow:0 2px 0 #1a0d05}
 #mode{color:var(--mut);font-size:14px;margin-inline-end:auto}
 button{font:700 15px "Nunito Sans",sans-serif;color:#2a1708;background:linear-gradient(#f5d58a,#d39a3a 60%,#a8721f);border:1px solid #6e4710;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer;box-shadow:0 3px 0 #5b3a0d,0 6px 12px rgba(0,0,0,.35);transition:transform .08s,filter .15s}
@@ -24,8 +24,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #5b3a0d}
 button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 button:disabled{filter:grayscale(.8) brightness(.7);cursor:default;transform:none}
 button.ghost{background:linear-gradient(#6b4528,#4a2c16);color:var(--ink);border-color:#2c1708;box-shadow:0 3px 0 #1d0f05,0 6px 12px rgba(0,0,0,.3)}
-main{max-width:1140px;margin:0 auto;padding:4px 12px 24px}
-.stage{width:min(100%,calc((100svh - 210px)*1.456));min-width:min(100%,330px);margin:8px auto 0;perspective:1800px}
+main{max-width:1600px;margin:0 auto;padding:4px 12px 24px}
+.stage{width:min(100%,calc((100svh - 228px)*1.456));min-width:min(100%,330px);margin:8px auto 0;perspective:1800px}
 .tilt{position:relative;transform:rotateX(13deg);transform-origin:50% 70%;border-radius:2.4%/3.5%;box-shadow:0 12px 0 #2c170a,0 13px 0 #1a0c04,0 30px 50px rgba(0,0,0,.65)}
 #svg{display:block;width:100%;height:auto;border-radius:2.4%/3.5%;cursor:pointer;touch-action:manipulation}
 .gloss{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,240,210,.14),transparent 35%,transparent 70%,rgba(0,0,0,.12))}
@@ -94,25 +94,27 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:50px;bor
 .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
 /* Querformat am Handy: Brett links in voller Höhe, kompakte Leiste rechts */
 @media(orientation:landscape) and (max-height:560px){
-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,25vw,250px);grid-template-rows:auto minmax(0,1fr);height:100svh;overflow:hidden}
+body{display:grid;grid-template-columns:auto minmax(170px,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:10px;height:100svh;overflow:hidden;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
 main{display:contents}
-header{grid-column:2;grid-row:1;max-width:none;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 0;gap:5px;justify-content:flex-end}
+header{grid-column:2;grid-row:1;max-width:none;margin:0;padding:6px 0 0;gap:5px;justify-content:center}
 h1{display:none}
-#mode{flex:1 1 100%;order:9;margin:0;font-size:11px;line-height:1.25;text-align:end}
-header button,#lang{min-height:32px;padding:0 9px;font-size:12px;border-radius:8px;box-shadow:0 2px 0 #1d0f05,0 3px 6px rgba(0,0,0,.3)}
-.stage{grid-column:1;grid-row:1/3;align-self:center;width:min(100% - 16px,calc((100svh - 30px)*1.456));min-width:0;margin:0 auto;padding-inline-start:env(safe-area-inset-left)}
+#mode{flex:1 1 100%;order:9;margin:0;font-size:11px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button,#lang{min-height:30px;padding:0 8px;font-size:12px;border-radius:8px;box-shadow:0 2px 0 #1d0f05,0 3px 6px rgba(0,0,0,.3)}
+.stage{grid-column:1;grid-row:1/3;align-self:center;width:min(calc(100vw - 200px),calc((100svh - 26px)*1.456));min-width:0;margin:0}
 .tilt{transform:rotateX(9deg);box-shadow:0 8px 0 #2c170a,0 9px 0 #1a0c04,0 18px 30px rgba(0,0,0,.6)}
-.panel{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;gap:6px;margin:0;padding:6px max(8px,env(safe-area-inset-right)) 8px 0}
+.panel{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;margin:0;padding:6px 0 8px;min-height:0;overflow:hidden}
 .mid{order:0;grid-column:auto}
-.pl{padding:5px 9px;gap:8px;border-radius:10px}
-.pl b{font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl small{font-size:11px;line-height:1.25}
+.pl{flex:none;padding:4px 9px;gap:8px;border-radius:10px}
+.pl>div{flex:1 1 auto;overflow:hidden}
+.pl b,.pl small{line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl b{font-size:13px}
+.pl small{font-size:11px}
 .pl strong{font-size:20px}
-.chip{width:22px;height:22px}
-#status{min-height:2.5em;margin:0 0 6px;font-size:13px;line-height:1.25}
+.chip{width:20px;height:20px}
+#status{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:0;margin:0 0 6px;font-size:12px;line-height:1.25}
 .btns{flex-direction:column;gap:6px}
-#go{order:-1;min-height:54px;font-size:18px}
-#undo{min-height:34px;font-size:13px}
+#go{order:-1;min-height:48px;font-size:17px}
+#undo{min-height:30px;font-size:12px}
 }
 @media(prefers-color-scheme:dark){:root{color-scheme:dark}}
 @media(prefers-reduced-motion:reduce){.cube,.ck{transition-duration:.15s}.die.thrown,.pulse,#go.hot{animation:none}}
@@ -123,6 +125,7 @@ header button,#lang{min-height:32px;padding:0 9px;font-size:12px;border-radius:8
   <h1>Backgammon</h1>
   <span id="mode"></span>
   <select id="lang" aria-label="Sprache"></select>
+  <button id="fs" class="ghost" aria-label="Vollbild" hidden>⛶</button>
   <button id="snd" class="ghost" aria-label="Ton an oder aus">Ton an</button>
   <button id="inv" class="ghost" hidden>Einladen</button>
   <button id="stats" class="ghost">Ergebnisse</button>
@@ -314,7 +317,7 @@ let pids=[null,null];
    name = Name der Sprache in ihr selbst, short = Kurzform für die Kopfzeile, loc = Datumsformat (z. B. fr-FR).
    Fehlende Texte fallen automatisch auf Deutsch zurück. Auswahlliste und Menü-Knöpfe entstehen von selbst. */
 const I18N={
-de:{name:'Deutsch',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
+de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
  botEasy:'Bot Leicht',botHard:'Bot Stark',bot:'Bot',you:'Du',white:'Weiß',black:'Schwarz',easy:'Leicht',hard:'Stark',
  tie:'Gleichstand ({0}:{1}) – noch einmal würfeln.',starts:'{0} beginnt mit {1} und {2}.',botNo:'Bot kann nicht ziehen.',pips:'Pips {0} · abgetragen {1}',modeBot:'Gegen den Bot · {0}',modePvp:'2 Spieler an einem Gerät',
  opening:'Eröffnungswurf: Jede Seite würfelt einen Würfel, die höhere Zahl beginnt.',turnRoll:'Am Zug: {0} – würfeln.',botRolls:'Bot würfelt …',rolling:'Würfel rollen …',botMoves:'Bot zieht …',
@@ -332,7 +335,7 @@ de:{name:'Deutsch',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton a
  waitGuest:'Warte auf Mitspieler … Raumcode {0}',waitTurn:'{0} ist am Zug …',modeOn:'Online · Raum {0}',modeSpec:'Zuschauer · Raum {0}',specs:'{0} schauen zu',spec1:'1 schaut zu',
  lost:'Die Verbindung zum Raum ist abgebrochen.',reconnect:'Neu verbinden',joinOpen:'Einladung in Raum {0}. Wie möchtest du dabei sein?',seatTaken:'Beide Plätze sind belegt – du schaust zu.',hostOnly:'Das nächste Spiel startet, wer den Raum eröffnet hat.',youSpec:'Du schaust zu.',hostGone:'Der Raum wurde geschlossen.',
  over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE'},
-en:{name:'English',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
+en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
  botEasy:'Bot Easy',botHard:'Bot Hard',bot:'Bot',you:'You',white:'White',black:'Black',easy:'Easy',hard:'Hard',
  tie:'Tie ({0}:{1}) – roll again.',starts:'{0} starts with {1} and {2}.',botNo:'The bot cannot move.',pips:'Pips {0} · borne off {1}',modeBot:'Against the bot · {0}',modePvp:'2 players on one device',
  opening:'Opening roll: each side rolls one die, the higher number starts.',turnRoll:'To move: {0} – roll the dice.',botRolls:'Bot is rolling …',rolling:'Dice rolling …',botMoves:'Bot is moving …',
@@ -350,7 +353,7 @@ en:{name:'English',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Soun
  waitGuest:'Waiting for an opponent … room code {0}',waitTurn:'{0} is moving …',modeOn:'Online · room {0}',modeSpec:'Spectator · room {0}',specs:'{0} watching',spec1:'1 watching',
  lost:'The connection to the room was lost.',reconnect:'Reconnect',joinOpen:'Invitation to room {0}. How do you want to join?',seatTaken:'Both seats are taken – you are watching.',hostOnly:'The person who opened the room starts the next game.',youSpec:'You are watching.',hostGone:'The room was closed.',
  over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB'},
-it:{name:'Italiano',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
+it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
  botEasy:'Bot Facile',botHard:'Bot Forte',bot:'Bot',you:'Tu',white:'Bianco',black:'Nero',easy:'Facile',hard:'Forte',
  tie:'Pareggio ({0}:{1}) – lancia di nuovo.',starts:'{0} inizia con {1} e {2}.',botNo:'Il bot non può muovere.',pips:'Punti {0} · fuori {1}',modeBot:'Contro il bot · {0}',modePvp:'2 giocatori su un dispositivo',
  opening:'Lancio iniziale: ogni lato lancia un dado, il numero più alto inizia.',turnRoll:'Tocca a: {0} – lancia i dadi.',botRolls:'Il bot lancia …',rolling:'I dadi rotolano …',botMoves:'Il bot muove …',
@@ -375,7 +378,7 @@ let modalFn=null;
 $('lang').innerHTML=Object.keys(I18N).map(k=>`<option value="${k}">${I18N[k].short||k.toUpperCase()}</option>`).join('');
 function applyLang(){
   document.documentElement.lang=lang;$('lang').value=lang;$('lang').setAttribute('aria-label',tr('lang'));
-  $('snd').textContent=tr(sound?'sndOn':'sndOff');$('snd').setAttribute('aria-label',tr('sndA'));
+  $('snd').textContent=tr(sound?'sndOn':'sndOff');$('snd').setAttribute('aria-label',tr('sndA'));$('fs').setAttribute('aria-label',tr('fsA'));$('fs').title=tr('fsA');
   $('stats').textContent=tr('stats');$('inv').textContent=tr('invite');$('menu').textContent=tr('newGame');$('undo').textContent=tr('undo');$('svg').setAttribute('aria-label',tr('board'));
 }
 function setLang(l){if(!I18N[l]||l===lang)return;lang=l;LS('lang',l);applyLang();if(G)render();if(!$('modal').hidden&&modalFn)modalFn();}
@@ -837,6 +840,15 @@ hot?.snapshot?.(()=>({G,ck,seqN,mode,level,score,undo}));
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 window.__bg={get G(){return G},get legal(){return legal},onLoc,roll,endTurn,get ck(){return ck}};
 }
+
+/* Vollbild: blendet Adress- und Navigationsleiste aus. Startet beim ersten Antippen von selbst; der Knopf ⛶ schaltet es aus und wieder ein. */
+(()=>{const d=document,el=d.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,fsEl=()=>d.fullscreenElement||d.webkitFullscreenElement;
+if(!req||location.protocol==='file:'||!(d.fullscreenEnabled||d.webkitFullscreenEnabled))return;
+const b=d.getElementById('fs'),K='bg-holz-fsOff',LSf=v=>{try{if(v===undefined)return localStorage.getItem(K)==='1';localStorage.setItem(K,v?'1':'0');}catch(e){}};b.hidden=false;let off=LSf()===true;
+const enter=()=>{try{const p=req.call(el,{navigationUI:'hide'});p&&p.catch&&p.catch(()=>{});}catch(e){}};
+b.addEventListener('click',e=>{e.stopPropagation();if(fsEl()){off=true;LSf(true);(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{off=false;LSf(false);enter();}});
+d.addEventListener('click',e=>{if(!off&&!fsEl()&&e.target!==b)enter();},true);
+})();
 </script>
 </body>
 </html>
