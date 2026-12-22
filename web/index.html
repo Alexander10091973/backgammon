@@ -334,7 +334,7 @@ de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder au
  invT:'Raum {0}',invP:'Schick den Spieler-Link an deinen Mitspieler und den Zuschauer-Link an alle, die zuschauen sollen. Lass diese Seite offen, solange gespielt wird.',linkPlay:'Spieler-Link',linkWatch:'Zuschauer-Link',share:'Teilen',copy:'Kopieren',copied:'Kopiert!',invite:'Einladen',ok:'Fertig',
  waitGuest:'Warte auf Mitspieler … Raumcode {0}',waitTurn:'{0} ist am Zug …',modeOn:'Online · Raum {0}',modeSpec:'Zuschauer · Raum {0}',specs:'{0} schauen zu',spec1:'1 schaut zu',
  lost:'Die Verbindung zum Raum ist abgebrochen.',reconnect:'Neu verbinden',joinOpen:'Einladung in Raum {0}. Wie möchtest du dabei sein?',seatTaken:'Beide Plätze sind belegt – du schaust zu.',hostOnly:'Das nächste Spiel startet, wer den Raum eröffnet hat.',youSpec:'Du schaust zu.',hostGone:'Der Raum wurde geschlossen.',
- over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE'},
+ over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE',apk:'Android-App herunterladen',apkH:'Nach dem Herunterladen die Datei öffnen und, falls gefragt, die Installation aus dieser Quelle erlauben.'},
 en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
  botEasy:'Bot Easy',botHard:'Bot Hard',bot:'Bot',you:'You',white:'White',black:'Black',easy:'Easy',hard:'Hard',
  tie:'Tie ({0}:{1}) – roll again.',starts:'{0} starts with {1} and {2}.',botNo:'The bot cannot move.',pips:'Pips {0} · borne off {1}',modeBot:'Against the bot · {0}',modePvp:'2 players on one device',
@@ -352,7 +352,7 @@ en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on o
  invT:'Room {0}',invP:'Send the player link to your opponent and the spectator link to everyone who wants to watch. Keep this page open while you play.',linkPlay:'Player link',linkWatch:'Spectator link',share:'Share',copy:'Copy',copied:'Copied!',invite:'Invite',ok:'Done',
  waitGuest:'Waiting for an opponent … room code {0}',waitTurn:'{0} is moving …',modeOn:'Online · room {0}',modeSpec:'Spectator · room {0}',specs:'{0} watching',spec1:'1 watching',
  lost:'The connection to the room was lost.',reconnect:'Reconnect',joinOpen:'Invitation to room {0}. How do you want to join?',seatTaken:'Both seats are taken – you are watching.',hostOnly:'The person who opened the room starts the next game.',youSpec:'You are watching.',hostGone:'The room was closed.',
- over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB'},
+ over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB',apk:'Download Android app',apkH:'After the download, open the file and allow installing from this source if asked.'},
 it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
  botEasy:'Bot Facile',botHard:'Bot Forte',bot:'Bot',you:'Tu',white:'Bianco',black:'Nero',easy:'Facile',hard:'Forte',
  tie:'Pareggio ({0}:{1}) – lancia di nuovo.',starts:'{0} inizia con {1} e {2}.',botNo:'Il bot non può muovere.',pips:'Punti {0} · fuori {1}',modeBot:'Contro il bot · {0}',modePvp:'2 giocatori su un dispositivo',
@@ -370,7 +370,7 @@ it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio s�
  invT:'Stanza {0}',invP:'Manda il link giocatore al tuo avversario e il link spettatore a chi vuole guardare. Tieni aperta questa pagina mentre giocate.',linkPlay:'Link giocatore',linkWatch:'Link spettatore',share:'Condividi',copy:'Copia',copied:'Copiato!',invite:'Invita',ok:'Fatto',
  waitGuest:'In attesa dell’avversario … codice stanza {0}',waitTurn:'Tocca a {0} …',modeOn:'Online · stanza {0}',modeSpec:'Spettatore · stanza {0}',specs:'{0} guardano',spec1:'1 guarda',
  lost:'La connessione alla stanza si è interrotta.',reconnect:'Riconnetti',joinOpen:'Invito nella stanza {0}. Come vuoi partecipare?',seatTaken:'Entrambi i posti sono occupati – guardi la partita.',hostOnly:'La prossima partita la avvia chi ha aperto la stanza.',youSpec:'Stai guardando.',hostGone:'La stanza è stata chiusa.',
- over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT'}};
+ over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',apk:'Scarica l’app Android',apkH:'Dopo il download apri il file e, se richiesto, consenti l’installazione da questa fonte.'}};
 let lang=(()=>{try{const v=JSON.parse(localStorage.getItem('bg-holz-lang')||'null');if(I18N[v])return v;}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return I18N[n]?n:'de';})();
 const tr=(k,...a)=>(I18N[lang][k]??I18N.de[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const msgT=m=>!m?'':typeof m==='string'?m:m[0]==='starts'?tr('starts',name(m[1]),m[2],m[3]):tr(...m);
@@ -637,11 +637,14 @@ function showStats(){
   const sr=$('sr');if(sr)sr.onclick=()=>{if(sr.dataset.c){results=[];LS('results',results);showStats();}else{sr.dataset.c=1;sr.textContent=tr('sure');}};
   $('modal').hidden=false;$('sx').focus();
 }
+/* APK-Angebot nur im Android-Browser auf der veröffentlichten Seite; nicht in der App selbst (file:) und nicht im Claude-Artifact, dort liegt keine APK daneben. */
+const APK_OFFER=/Android/i.test(navigator.userAgent)&&/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 function showMenu(canResume){
   const mf=()=>showMenu(canResume);
   const b=[{l:tr('modeBot',tr('easy')),f:()=>setup('bot','easy')},{l:tr('modeBot',tr('hard')),f:()=>setup('bot','hard')},{l:tr('modePvp'),f:()=>setup('pvp','hard')},{l:tr('online'),f:()=>onlineSetup()},{l:tr('viewResults'),ghost:true,f:showStats}];
   if(canResume)b.push({l:tr('resume'),ghost:true,f:()=>{}});
   modal(tr('newGame'),tr('choose'),b,tr('howto'));modalFn=mf;
+  if(APK_OFFER)$('mBtns').querySelector('.langs').insertAdjacentHTML('beforebegin',`<a class="btn apk" href="Backgammon.apk" download="Backgammon.apk">${tr('apk')}</a><p class="sub">${tr('apkH')}</p>`);
 }
 function showOver(){
   const kind=tr('over'+G.pts);
@@ -847,7 +850,8 @@ if(!req||location.protocol==='file:'||!(d.fullscreenEnabled||d.webkitFullscreenE
 const b=d.getElementById('fs'),K='bg-holz-fsOff',LSf=v=>{try{if(v===undefined)return localStorage.getItem(K)==='1';localStorage.setItem(K,v?'1':'0');}catch(e){}};b.hidden=false;let off=LSf()===true;
 const enter=()=>{try{const p=req.call(el,{navigationUI:'hide'});p&&p.catch&&p.catch(()=>{});}catch(e){}};
 b.addEventListener('click',e=>{e.stopPropagation();if(fsEl()){off=true;LSf(true);(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{off=false;LSf(false);enter();}});
-d.addEventListener('click',e=>{if(!off&&!fsEl()&&e.target!==b)enter();},true);
+/* Beim APK-Download kein Vollbild, sonst sieht man die Download-Meldung des Browsers nicht. */
+d.addEventListener('click',e=>{if(e.target.closest?.('a[download]')){if(fsEl())(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}if(!off&&!fsEl()&&e.target!==b)enter();},true);
 })();
 </script>
 </body>

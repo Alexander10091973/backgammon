@@ -6,6 +6,12 @@
   `apt install android-sdk-build-tools android-sdk-platform-23 dalvik-exchange apksigner zipalign` und dann `android/build.sh`.
   Ergebnis: `android/build/Backgammon.apk`. Der Signierschlüssel wird beim ersten Build erzeugt und nicht eingecheckt.
 
+## Android-App herunterladen
+
+Wer die Webseite auf einem Android-Handy öffnet, bekommt im Menü *Android-App herunterladen* angeboten.
+Die Datei liegt in `downloads/Backgammon.apk` und wird mit der Seite veröffentlicht: nach jedem APK-Build
+(immer mit demselben Signierschlüssel, sonst klappt kein Update) dorthin kopieren.
+
 ## Sprachen
 
 Das Spiel kann Deutsch, Englisch und Italienisch (Umschalter oben rechts und im Menü, die Wahl wird gespeichert).
