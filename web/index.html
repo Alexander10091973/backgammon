@@ -193,6 +193,8 @@ function maxDepth(P,p,dice,memo){
   }
   memo.set(k,best);return best;
 }
+/* true, wenn mit keinem möglichen Wurf ein Zug geht (ein Wurf erlaubt genau dann einen Zug, wenn einer seiner Würfel allein zieht) */
+function noRollMoves(P,p){for(let d=1;d<=6;d++)if(moves1(P,p,d).length)return false;return true;}
 function legalFirst(P,p,dice){
   if(!dice.length)return[];
   const memo=new Map(),total=maxDepth(P,p,dice,memo);
@@ -247,7 +249,7 @@ function choose(P,p,dice,level){
 }
 function pips(P,p){let s=P.bar[p]*25;for(let i=0;i<24;i++)s+=cnt(P,p,i)*(p?24-i:i+1);return s;}
 function init(){const b=Array(24).fill(0);b[23]=2;b[12]=5;b[7]=3;b[5]=5;b[0]=-2;b[11]=-5;b[16]=-3;b[18]=-5;return{b,bar:[0,0],off:[0,0]};}
-return{BAR,OFF,cnt,moves1,apply,legalFirst,allSeqs,choose,pips,init};
+return{BAR,OFF,cnt,moves1,apply,noRollMoves,legalFirst,allSeqs,choose,pips,init};
 })();
 </script>
 <script>
@@ -320,7 +322,7 @@ const I18N={
 de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
  botEasy:'Bot Leicht',botHard:'Bot Stark',bot:'Bot',you:'Du',white:'Weiß',black:'Schwarz',easy:'Leicht',hard:'Stark',
  tie:'Gleichstand ({0}:{1}) – noch einmal würfeln.',starts:'{0} beginnt mit {1} und {2}.',botNo:'Bot kann nicht ziehen.',pips:'Pips {0} · abgetragen {1}',modeBot:'Gegen den Bot · {0}',modePvp:'2 Spieler an einem Gerät',
- opening:'Eröffnungswurf: Jede Seite würfelt einen Würfel, die höhere Zahl beginnt.',turnRoll:'Am Zug: {0} – würfeln.',botRolls:'Bot würfelt …',rolling:'Würfel rollen …',botMoves:'Bot zieht …',
+ opening:'Eröffnungswurf: Jede Seite würfelt einen Würfel, die höhere Zahl beginnt.',turnRoll:'Am Zug: {0} – würfeln.',botRolls:'Bot würfelt …',skip:'Kein Zug möglich ({0}) – Aussetzen ohne Würfeln.',skipped:'Ausgesetzt: {0}.',rolling:'Würfel rollen …',botMoves:'Bot zieht …',
  pickChecker:'Stein wählen, der ziehen soll.',pickTarget:'Leuchtendes Zielfeld antippen.',noMove:'Kein Zug mehr möglich – Zug beenden.',allUsed:'Alle Würfel gesetzt – Zug beenden.',won:'{0} hat gewonnen.',wins:'{0} gewinnt!',
  whoPvp:'Wer spielt?',whoBot:'Wer spielt gegen den Bot?',helpPvp:'Wähle beide Spieler oder lege neue an. Die Ergebnisse werden pro Spieler gespeichert.',helpBot:'Wähle deinen Spieler oder lege einen neuen an. Die Ergebnisse werden gespeichert.',
  pickPlayer:'Spieler wählen …',newPlayer:'Neuer Spieler: Name',newPlayerA:'Name für neuen Spieler',create:'Anlegen',startGame:'Spiel starten',back:'Zurück',
@@ -338,7 +340,7 @@ de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder au
 en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
  botEasy:'Bot Easy',botHard:'Bot Hard',bot:'Bot',you:'You',white:'White',black:'Black',easy:'Easy',hard:'Hard',
  tie:'Tie ({0}:{1}) – roll again.',starts:'{0} starts with {1} and {2}.',botNo:'The bot cannot move.',pips:'Pips {0} · borne off {1}',modeBot:'Against the bot · {0}',modePvp:'2 players on one device',
- opening:'Opening roll: each side rolls one die, the higher number starts.',turnRoll:'To move: {0} – roll the dice.',botRolls:'Bot is rolling …',rolling:'Dice rolling …',botMoves:'Bot is moving …',
+ opening:'Opening roll: each side rolls one die, the higher number starts.',turnRoll:'To move: {0} – roll the dice.',botRolls:'Bot is rolling …',skip:'No roll can help ({0}) – turn skipped.',skipped:'Skipped: {0}.',rolling:'Dice rolling …',botMoves:'Bot is moving …',
  pickChecker:'Choose a checker to move.',pickTarget:'Tap a glowing target point.',noMove:'No move possible – end your turn.',allUsed:'All dice played – end your turn.',won:'{0} won.',wins:'{0} wins!',
  whoPvp:'Who is playing?',whoBot:'Who plays against the bot?',helpPvp:'Choose both players or add new ones. Results are saved per player.',helpBot:'Choose your player or add a new one. Results are saved.',
  pickPlayer:'Choose player …',newPlayer:'New player: name',newPlayerA:'Name for new player',create:'Add',startGame:'Start game',back:'Back',
@@ -356,7 +358,7 @@ en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on o
 it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
  botEasy:'Bot Facile',botHard:'Bot Forte',bot:'Bot',you:'Tu',white:'Bianco',black:'Nero',easy:'Facile',hard:'Forte',
  tie:'Pareggio ({0}:{1}) – lancia di nuovo.',starts:'{0} inizia con {1} e {2}.',botNo:'Il bot non può muovere.',pips:'Punti {0} · fuori {1}',modeBot:'Contro il bot · {0}',modePvp:'2 giocatori su un dispositivo',
- opening:'Lancio iniziale: ogni lato lancia un dado, il numero più alto inizia.',turnRoll:'Tocca a: {0} – lancia i dadi.',botRolls:'Il bot lancia …',rolling:'I dadi rotolano …',botMoves:'Il bot muove …',
+ opening:'Lancio iniziale: ogni lato lancia un dado, il numero più alto inizia.',turnRoll:'Tocca a: {0} – lancia i dadi.',botRolls:'Il bot lancia …',skip:'Nessun lancio utile ({0}) – turno saltato.',skipped:'Turno saltato: {0}.',rolling:'I dadi rotolano …',botMoves:'Il bot muove …',
  pickChecker:'Scegli la pedina da muovere.',pickTarget:'Tocca la casella illuminata di arrivo.',noMove:'Nessuna mossa possibile – fine turno.',allUsed:'Tutti i dadi giocati – fine turno.',won:'Vittoria: {0}.',wins:'Vince {0}!',
  whoPvp:'Chi gioca?',whoBot:'Chi gioca contro il bot?',helpPvp:'Scegli entrambi i giocatori o creane di nuovi. I risultati vengono salvati per giocatore.',helpBot:'Scegli il tuo giocatore o creane uno nuovo. I risultati vengono salvati.',
  pickPlayer:'Scegli giocatore …',newPlayer:'Nuovo giocatore: nome',newPlayerA:'Nome del nuovo giocatore',create:'Crea',startGame:'Inizia partita',back:'Indietro',
@@ -373,7 +375,7 @@ it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio s�
  over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',apk:'Scarica l’app Android',apkH:'Dopo il download apri il file e, se richiesto, consenti l’installazione da questa fonte.'}};
 let lang=(()=>{try{const v=JSON.parse(localStorage.getItem('bg-holz-lang')||'null');if(I18N[v])return v;}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return I18N[n]?n:'de';})();
 const tr=(k,...a)=>(I18N[lang][k]??I18N.de[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
-const msgT=m=>!m?'':typeof m==='string'?m:m[0]==='starts'?tr('starts',name(m[1]),m[2],m[3]):tr(...m);
+const msgT=m=>!m?'':typeof m==='string'?m:m[0]==='starts'?tr('starts',name(m[1]),m[2],m[3]):m[0]==='skipped'?tr('skipped',name(m[1])):tr(...m);
 let modalFn=null;
 $('lang').innerHTML=Object.keys(I18N).map(k=>`<option value="${k}">${I18N[k].short||k.toUpperCase()}</option>`).join('');
 function applyLang(){
@@ -391,6 +393,7 @@ function newGame(){
   ck.sort((a,b)=>a.c-b.c);
   undo=[];sel=null;legal=[];
 }
+const stuck=()=>G.phase==='roll'&&!rolling&&BG.noRollMoves(pos(),G.turn);
 function computeLegal(){legal=G.phase==='move'?BG.legalFirst(pos(),G.turn,rem()):[];}
 function autoSel(){const s=[...new Set(legal.map(m=>m.f))];sel=human()&&s.length===1?s[0]:null;}
 function doMove(m,rec){
@@ -417,9 +420,9 @@ function win(p){
   render();
   setTimeout(()=>{if(G.phase==='over')showOver();},700);
 }
-function endTurn(){G.turn=1-G.turn;G.phase='roll';G.roll=[];G.used=[];G.msg='';undo=[];sel=null;legal=[];render();}
+function endTurn(msg=''){G.turn=1-G.turn;G.phase='roll';G.roll=[];G.used=[];G.msg=msg;undo=[];sel=null;legal=[];render();}
 function roll(){
-  if(rolling)return Promise.resolve();
+  if(rolling||stuck())return Promise.resolve();
   unlockAudio();rolling=true;sel=null;
   const r6=()=>1+Math.floor(Math.random()*6),rot=()=>[2+Math.floor(Math.random()*2),2+Math.floor(Math.random()*2),Math.round(Math.random()*36-18)];
   let vals,cols,xs;
@@ -452,7 +455,14 @@ async function botTurn(){
     if(id===G.id&&G.phase==='move')endTurn();
   }finally{botBusy=false;setTimeout(kick,0);}
 }
-function kick(){if(mode==='bot'&&G.turn===1&&(G.phase==='roll'||G.phase==='move')&&!botBusy&&!rolling)botTurn();}
+/* Aussetzen ohne Würfeln: Hinweis kurz stehen lassen, dann ist die andere Seite dran. Online macht das nur das Gerät, das am Zug ist. */
+let skipT=0;
+const canSkip=()=>stuck()&&(mode!=='online'||human());
+function autoSkip(){
+  clearTimeout(skipT);
+  if(canSkip())skipT=setTimeout(()=>{if(!canSkip())return;const p=G.turn;endTurn(['skipped',p]);},2000);
+}
+function kick(){autoSkip();if(stuck())return;if(mode==='bot'&&G.turn===1&&(G.phase==='roll'||G.phase==='move')&&!botBusy&&!rolling)botTurn();}
 
 /* ---------- Darstellung ---------- */
 const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -532,7 +542,8 @@ function render(){
   const on=mode==='online';
   if(on&&net?.role==='host'&&!net.guest&&G.phase!=='over')st=tr('waitGuest',net.code);
   else if(G.phase==='open'){en=!rolling&&(!on||human());hot=en;st=gm_||(on&&!en&&!rolling?tr('waitOpen',name(0)):tr('opening'));if(on&&!rolling&&en&&net.role==='host'&&!gm_)st=tr('openHost');}
-  else if(G.phase==='roll'){if(human()){st=tr('turnRoll',who);en=!rolling;hot=en;}else st=on?tr('waitTurn',who):tr('botRolls');if(rolling)st=tr('rolling');}
+  else if(stuck())st=tr('skip',who);
+  else if(G.phase==='roll'){if(human()){st=tr('turnRoll',who);en=!rolling;hot=en;}else st=on?tr('waitTurn',who):tr('botRolls');if(rolling)st=tr('rolling');else if(gm_)st=gm_+' '+st;}
   else if(G.phase==='move'){
     if(rolling)st=tr('rolling');
     else if(!human())st=gm_||tr(on?'waitTurn':'botMoves',who);
