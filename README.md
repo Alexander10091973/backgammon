@@ -6,9 +6,15 @@
   `apt install android-sdk-build-tools android-sdk-platform-23 dalvik-exchange apksigner zipalign` und dann `android/build.sh`.
   Ergebnis: `android/build/Backgammon.apk`. Der Signierschlüssel wird beim ersten Build erzeugt und nicht eingecheckt.
 
-## Android-App herunterladen
+## Als App installieren
 
-Wer die Webseite auf einem Android-Handy öffnet, bekommt im Menü *Android-App herunterladen* angeboten.
+Auf der Webseite im Menü *App installieren* antippen (iPhone: Safari → Teilen → *Zum Home-Bildschirm*).
+Diese Web-App (`web/manifest.webmanifest`, `web/sw.js`, `web/icons/`) lädt beim Start immer die neueste Webseite und braucht
+deshalb keine eigenen Updates: ein Push auf `main` genügt. Ohne Internet startet die zuletzt geladene Version.
+
+## Android-APK herunterladen
+
+Android-Browser bekommen im Menü zusätzlich die APK als Link angeboten. Sie ist eine eigene App und aktualisiert sich **nicht** von selbst.
 Die Datei liegt in `downloads/Backgammon.apk` und wird mit der Seite veröffentlicht: nach jedem APK-Build
 (immer mit demselben Signierschlüssel, sonst klappt kein Update) dorthin kopieren.
 
