@@ -87,6 +87,8 @@ select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offse
 .res th,.res td{padding:7px 6px;border-bottom:1px solid rgba(255,220,170,.14);text-align:start}
 .res th{color:var(--mut);font-weight:600;font-size:13px}
 .res td.n,.res th.n{text-align:end;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px}.tabs button{flex:1 1 0;padding:0 6px;font-size:14px;line-height:1.15;overflow-wrap:anywhere}.tabs button[aria-pressed="true"]{outline:2px solid #ffd36b}
+.res .pub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--mut)}.res .pub button{min-height:40px;padding:0 12px;font-size:13px}
 .res .empty{color:var(--mut)}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,220,170,.14)}
 .vs b:last-of-type{text-align:end}
@@ -324,7 +326,9 @@ let pids=[null,null];
    name = Name der Sprache in ihr selbst, short = Kurzform für die Kopfzeile, loc = Datumsformat (z. B. es-ES).
    Fehlende Texte fallen automatisch auf Deutsch zurück. Auswahlliste und Menü-Knöpfe entstehen von selbst. */
 const I18N={
-de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
+de:{name:'Deutsch',
+ tabLocal:'Dieses Gerät',tabRooms:'Räume',tabPublic:'Gesamt',helpRooms:'Online-Spiele aus Räumen, in denen du mitgespielt hast. Solange nichts veröffentlicht ist, seht nur ihr beide sie.',helpPublic:'Veröffentlichte Online-Spiele, für alle sichtbar.',noRooms:'Noch keine Ergebnisse. Hier stehen Online-Spiele, die du auf diesem Gerät zu Ende gespielt hast.',noPublic:'Noch nichts veröffentlicht. Wer den Raum eröffnet hat, kann ein Ergebnis nach dem Spiel veröffentlichen.',allRooms:'Alle meine Räume',loadRes:'Lade Ergebnisse …',errRes:'Die Ergebnisse sind gerade nicht erreichbar. Bitte später noch einmal versuchen.',reload:'Neu laden',publish:'Veröffentlichen',publishRes:'Ergebnis veröffentlichen',withdraw:'Zurückziehen',isPublic:'Öffentlich',errPub:'Das hat nicht geklappt. Bitte noch einmal versuchen.',
+ fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
  botEasy:'Bot Leicht',botHard:'Bot Stark',bot:'Bot',you:'Du',white:'Weiß',black:'Schwarz',easy:'Leicht',hard:'Stark',
  tie:'Gleichstand ({0}:{1}) – noch einmal würfeln.',starts:'{0} beginnt mit {1} und {2}.',botNo:'Bot kann nicht ziehen.',pips:'Pips {0} · abgetragen {1}',modeBot:'Gegen den Bot · {0}',modePvp:'2 Spieler an einem Gerät',
  opening:'Eröffnungswurf: Jede Seite würfelt einen Würfel, die höhere Zahl beginnt.',turnRoll:'Am Zug: {0} – würfeln.',botRolls:'Bot würfelt …',skip:'Kein Zug möglich ({0}) – Aussetzen ohne Würfeln.',skipped:'Ausgesetzt: {0}.',rolling:'Würfel rollen …',botMoves:'Bot zieht …',
@@ -342,7 +346,9 @@ de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder au
  waitGuest:'Warte auf Mitspieler … Raumcode {0}',waitTurn:'{0} ist am Zug …',modeOn:'Online · Raum {0}',modeSpec:'Zuschauer · Raum {0}',specs:'{0} schauen zu',spec1:'1 schaut zu',
  lost:'Die Verbindung zum Raum ist abgebrochen.',reconnect:'Neu verbinden',joinOpen:'Einladung in Raum {0}. Wie möchtest du dabei sein?',seatTaken:'Beide Plätze sind belegt – du schaust zu.',hostOnly:'Das nächste Spiel startet, wer den Raum eröffnet hat.',youSpec:'Du schaust zu.',hostGone:'Der Raum wurde geschlossen.',
  over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE',inst:'App installieren',instD:'Direkt installieren',instH:'Diese App hält sich selbst aktuell: Neue Versionen kommen automatisch.',instA:'Mit automatischen Updates: im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen. Nicht jeder Browser bietet das an.',apkI:'Klappt in jedem Browser auf Android, als APK-Datei:',apk1:'Unten auf „App herunterladen“ tippen. Falls der Browser warnt: „Trotzdem herunterladen“.',apk2:'Die geladene Datei „Backgammon.apk“ öffnen.',apk3:'Fragt Android nach „unbekannten Apps“: in den Einstellungen erlauben, zurückgehen und „Installieren“ tippen.',apk:'App herunterladen',apkN:'Die APK aktualisiert sich nicht von selbst. Für neue Versionen hier einfach noch einmal herunterladen und darüber installieren.',ios1:'Diese Seite in Safari öffnen.',ios2:'Auf das Teilen-Symbol tippen (Viereck mit Pfeil nach oben).',ios3:'„Zum Home-Bildschirm“ wählen und mit „Hinzufügen“ bestätigen.',instPC:'Backgammon als App auf diesem Computer installieren.',instOk:'Installation läuft. Das Symbol erscheint gleich auf dem Startbildschirm.',instNo:'Nicht installiert.'},
-en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
+en:{name:'English',
+ tabLocal:'This device',tabRooms:'Rooms',tabPublic:'Everyone',helpRooms:'Online games from rooms you played in. Unless published, only the two of you can see them.',helpPublic:'Published online games, visible to everyone.',noRooms:'No results yet. This list shows online games you finished on this device.',noPublic:'Nothing published yet. Whoever opened the room can publish a result after the game.',allRooms:'All my rooms',loadRes:'Loading results …',errRes:'The results cannot be reached right now. Please try again later.',reload:'Reload',publish:'Publish',publishRes:'Publish result',withdraw:'Withdraw',isPublic:'Public',errPub:'That did not work. Please try again.',
+ fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
  botEasy:'Bot Easy',botHard:'Bot Hard',bot:'Bot',you:'You',white:'White',black:'Black',easy:'Easy',hard:'Hard',
  tie:'Tie ({0}:{1}) – roll again.',starts:'{0} starts with {1} and {2}.',botNo:'The bot cannot move.',pips:'Pips {0} · borne off {1}',modeBot:'Against the bot · {0}',modePvp:'2 players on one device',
  opening:'Opening roll: each side rolls one die, the higher number starts.',turnRoll:'To move: {0} – roll the dice.',botRolls:'Bot is rolling …',skip:'No roll can help ({0}) – turn skipped.',skipped:'Skipped: {0}.',rolling:'Dice rolling …',botMoves:'Bot is moving …',
@@ -360,7 +366,9 @@ en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on o
  waitGuest:'Waiting for an opponent … room code {0}',waitTurn:'{0} is moving …',modeOn:'Online · room {0}',modeSpec:'Spectator · room {0}',specs:'{0} watching',spec1:'1 watching',
  lost:'The connection to the room was lost.',reconnect:'Reconnect',joinOpen:'Invitation to room {0}. How do you want to join?',seatTaken:'Both seats are taken – you are watching.',hostOnly:'The person who opened the room starts the next game.',youSpec:'You are watching.',hostGone:'The room was closed.',
  over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB',inst:'Install app',instD:'Install directly',instH:'This app keeps itself up to date: new versions arrive automatically.',instA:'With automatic updates: choose “Install app” or “Add to Home screen” in the browser menu. Not every browser offers this.',apkI:'Works in any browser on Android, as an APK file:',apk1:'Tap “Download app” below. If the browser warns you, choose “Download anyway”.',apk2:'Open the downloaded file “Backgammon.apk”.',apk3:'If Android asks about “unknown apps”: allow it in the settings, go back and tap “Install”.',apk:'Download app',apkN:'The APK does not update itself. For new versions, just download it here again and install it over the old one.',ios1:'Open this page in Safari.',ios2:'Tap the share icon (square with an arrow pointing up).',ios3:'Choose “Add to Home Screen” and confirm with “Add”.',instPC:'Install Backgammon as an app on this computer.',instOk:'Installing. The icon will appear on your home screen shortly.',instNo:'Not installed.'},
-it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
+it:{name:'Italiano',
+ tabLocal:'Questo dispositivo',tabRooms:'Stanze',tabPublic:'Tutti',helpRooms:'Partite online delle stanze in cui hai giocato. Se non vengono pubblicate, le vedete solo voi due.',helpPublic:'Partite online pubblicate, visibili a tutti.',noRooms:'Ancora nessun risultato. Qui compaiono le partite online che hai terminato su questo dispositivo.',noPublic:'Ancora niente di pubblicato. Chi ha aperto la stanza può pubblicare un risultato dopo la partita.',allRooms:'Tutte le mie stanze',loadRes:'Carico i risultati …',errRes:'I risultati non sono raggiungibili al momento. Riprova più tardi.',reload:'Ricarica',publish:'Pubblica',publishRes:'Pubblica il risultato',withdraw:'Ritira',isPublic:'Pubblico',errPub:'Non ha funzionato. Riprova.',
+ fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
  botEasy:'Bot Facile',botHard:'Bot Forte',bot:'Bot',you:'Tu',white:'Bianco',black:'Nero',easy:'Facile',hard:'Forte',
  tie:'Pareggio ({0}:{1}) – lancia di nuovo.',starts:'{0} inizia con {1} e {2}.',botNo:'Il bot non può muovere.',pips:'Punti {0} · fuori {1}',modeBot:'Contro il bot · {0}',modePvp:'2 giocatori su un dispositivo',
  opening:'Lancio iniziale: ogni lato lancia un dado, il numero più alto inizia.',turnRoll:'Tocca a: {0} – lancia i dadi.',botRolls:'Il bot lancia …',skip:'Nessun lancio utile ({0}) – turno saltato.',skipped:'Turno saltato: {0}.',rolling:'I dadi rotolano …',botMoves:'Il bot muove …',
@@ -378,7 +386,9 @@ it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio s�
  waitGuest:'In attesa dell’avversario … codice stanza {0}',waitTurn:'Tocca a {0} …',modeOn:'Online · stanza {0}',modeSpec:'Spettatore · stanza {0}',specs:'{0} guardano',spec1:'1 guarda',
  lost:'La connessione alla stanza si è interrotta.',reconnect:'Riconnetti',joinOpen:'Invito nella stanza {0}. Come vuoi partecipare?',seatTaken:'Entrambi i posti sono occupati – guardi la partita.',hostOnly:'La prossima partita la avvia chi ha aperto la stanza.',youSpec:'Stai guardando.',hostGone:'La stanza è stata chiusa.',
  over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',inst:'Installa l’app',instD:'Installa direttamente',instH:'Questa app si aggiorna da sola: le nuove versioni arrivano automaticamente.',instA:'Con aggiornamenti automatici: nel menu del browser scegli «Installa app» o «Aggiungi a schermata Home». Non tutti i browser lo offrono.',apkI:'Funziona con qualsiasi browser su Android, come file APK:',apk1:'Tocca «Scarica l’app» qui sotto. Se il browser avvisa, scegli «Scarica comunque».',apk2:'Apri il file scaricato «Backgammon.apk».',apk3:'Se Android chiede delle «app sconosciute»: consenti nelle impostazioni, torna indietro e tocca «Installa».',apk:'Scarica l’app',apkN:'L’APK non si aggiorna da solo. Per le nuove versioni basta scaricarlo di nuovo qui e installarlo sopra.',ios1:'Apri questa pagina in Safari.',ios2:'Tocca l’icona Condividi (quadrato con freccia verso l’alto).',ios3:'Scegli «Aggiungi alla schermata Home» e conferma con «Aggiungi».',instPC:'Installa Backgammon come app su questo computer.',instOk:'Installazione in corso. L’icona apparirà a breve nella schermata Home.',instNo:'Non installata.'},
-fr:{name:'Français',fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer ou couper le son',sndOn:'Son activé',sndOff:'Son coupé',stats:'Résultats',newGame:'Nouvelle partie',board:'Plateau de backgammon',undo:'Annuler',roll:'Lancer',endTurn:'Fin du tour',next:'Partie suivante',
+fr:{name:'Français',
+ tabLocal:'Cet appareil',tabRooms:'Salons',tabPublic:'Tous',helpRooms:'Parties en ligne des salons où tu as joué. Sans publication, seuls vous deux pouvez les voir.',helpPublic:'Parties en ligne publiées, visibles par tous.',noRooms:'Pas encore de résultats. Ici apparaissent les parties en ligne terminées sur cet appareil.',noPublic:'Rien de publié pour l’instant. La personne qui a ouvert le salon peut publier un résultat après la partie.',allRooms:'Tous mes salons',loadRes:'Chargement des résultats …',errRes:'Les résultats sont inaccessibles pour le moment. Réessaie plus tard.',reload:'Actualiser',publish:'Publier',publishRes:'Publier le résultat',withdraw:'Retirer',isPublic:'Public',errPub:'Cela n’a pas fonctionné. Réessaie.',
+ fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer ou couper le son',sndOn:'Son activé',sndOff:'Son coupé',stats:'Résultats',newGame:'Nouvelle partie',board:'Plateau de backgammon',undo:'Annuler',roll:'Lancer',endTurn:'Fin du tour',next:'Partie suivante',
  botEasy:'Bot Facile',botHard:'Bot Fort',bot:'Bot',you:'Toi',white:'Blanc',black:'Noir',easy:'Facile',hard:'Fort',
  tie:'Égalité ({0}:{1}) – relance les dés.',starts:'Premier à jouer : {0}, avec {1} et {2}.',botNo:'Le bot ne peut pas jouer.',pips:'Pips {0} · sortis {1}',modeBot:'Contre le bot · {0}',modePvp:'2 joueurs sur un appareil',
  opening:'Lancer initial : chaque camp lance un dé, le plus grand nombre commence.',turnRoll:'À jouer : {0} – lance les dés.',botRolls:'Le bot lance les dés …',skip:'Aucun lancer utile ({0}) – tour passé.',skipped:'Tour passé : {0}.',rolling:'Les dés roulent …',botMoves:'Le bot joue …',
@@ -396,7 +406,9 @@ fr:{name:'Français',fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer o
  waitGuest:'En attente d’un adversaire … code du salon {0}',waitTurn:'Au tour de {0} …',modeOn:'En ligne · salon {0}',modeSpec:'Spectateur · salon {0}',specs:'{0} spectateurs',spec1:'1 spectateur',
  lost:'La connexion au salon a été perdue.',reconnect:'Se reconnecter',joinOpen:'Invitation au salon {0}. Comment veux-tu participer ?',seatTaken:'Les deux places sont prises – tu regardes la partie.',hostOnly:'La partie suivante est lancée par la personne qui a ouvert le salon.',youSpec:'Tu regardes la partie.',hostGone:'Le salon a été fermé.',
  over1:'Victoire simple – 1 point.',over2:'Gammon – 2 points !',over3:'Backgammon – 3 points !',score:'Score {0} : {1}.',menu:'Menu',loc:'fr-FR',inst:'Installer l’appli',instD:'Installer directement',instH:'Cette appli se met à jour toute seule : les nouvelles versions arrivent automatiquement.',instA:'Avec mises à jour automatiques : dans le menu du navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Tous les navigateurs ne le proposent pas.',apkI:'Fonctionne avec tous les navigateurs sur Android, en fichier APK :',apk1:'Touche « Télécharger l’appli » ci-dessous. Si le navigateur affiche un avertissement, choisis « Télécharger quand même ».',apk2:'Ouvre le fichier téléchargé « Backgammon.apk ».',apk3:'Si Android parle d’« applis inconnues » : autorise-les dans les paramètres, reviens en arrière et touche « Installer ».',apk:'Télécharger l’appli',apkN:'L’APK ne se met pas à jour tout seul. Pour une nouvelle version, télécharge-le de nouveau ici et installe-le par-dessus.',ios1:'Ouvre cette page dans Safari.',ios2:'Touche l’icône Partager (carré avec une flèche vers le haut).',ios3:'Choisis « Sur l’écran d’accueil » et confirme avec « Ajouter ».',instPC:'Installer Backgammon comme appli sur cet ordinateur.',instOk:'Installation en cours. L’icône apparaîtra bientôt sur l’écran d’accueil.',instNo:'Non installée.'},
-zh:{name:'简体中文',fsA:'全屏',short:'中文',lang:'语言',sndA:'打开或关闭声音',sndOn:'声音开',sndOff:'声音关',stats:'战绩',newGame:'新游戏',board:'双陆棋棋盘',undo:'撤销',roll:'掷骰子',endTurn:'结束回合',next:'下一局',
+zh:{name:'简体中文',
+ tabLocal:'本设备',tabRooms:'房间',tabPublic:'全部',helpRooms:'你参加过的房间里的在线对局，未公开时只有对局双方可以看到。',helpPublic:'已公开的在线对局，所有人可见。',noRooms:'还没有战绩。这里显示你在本设备上完成的在线对局。',noPublic:'还没有公开的战绩。创建房间的玩家可以在对局结束后公开结果。',allRooms:'我的所有房间',loadRes:'正在加载战绩……',errRes:'暂时无法获取战绩，请稍后再试。',reload:'刷新',publish:'公开',publishRes:'公开结果',withdraw:'撤回',isPublic:'已公开',errPub:'操作失败，请再试一次。',
+ fsA:'全屏',short:'中文',lang:'语言',sndA:'打开或关闭声音',sndOn:'声音开',sndOff:'声音关',stats:'战绩',newGame:'新游戏',board:'双陆棋棋盘',undo:'撤销',roll:'掷骰子',endTurn:'结束回合',next:'下一局',
  botEasy:'电脑（简单）',botHard:'电脑（困难）',bot:'电脑',you:'你',white:'白方',black:'黑方',easy:'简单',hard:'困难',
  tie:'点数相同（{0}:{1}），请重新掷骰子。',starts:'{0}先走，点数为 {1} 和 {2}。',botNo:'电脑无棋可走。',pips:'剩余步数 {0} · 已移出 {1}',modeBot:'对战电脑 · {0}',modePvp:'双人同屏对战',
  opening:'开局掷骰：双方各掷一颗骰子，点数大的先走。',turnRoll:'轮到{0}，请掷骰子。',botRolls:'电脑正在掷骰子……',skip:'{0}掷出任何点数都无法走棋，自动跳过。',skipped:'已跳过：{0}。',rolling:'骰子滚动中……',botMoves:'电脑正在走棋……',
@@ -619,7 +631,7 @@ $('go').addEventListener('click',()=>{
 $('undo').addEventListener('click',()=>{if(!undo.length)return;const d=JSON.parse(undo.pop());G=d.G;ck=d.ck;seqN=d.seqN;computeLegal();autoSel();render();});
 $('menu').addEventListener('click',()=>showMenu(true));
 $('inv').addEventListener('click',()=>showInvite());
-$('stats').addEventListener('click',showStats);
+$('stats').addEventListener('click',openStats);
 $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=tr(sound?'sndOn':'sndOff');if(sound)unlockAudio();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&G)closeModal();});
 
@@ -662,31 +674,54 @@ function setup(m,l){
   $('pbk').onclick=()=>showMenu(!!G&&G.phase!=='open');
   $('modal').hidden=false;(players.length?$('ps0'):$('pn')).focus();
 }
-function stats(){
+function stats(results){
   const S=new Map(),P=new Map();
   for(const r of results){
     for(const [id,w] of [[r.w,1],[r.l,0]]){const x=S.get(id)||{g:0,w:0,p:0};x.g++;x.w+=w;x.p+=w?r.pts:0;S.set(id,x);}
-    const k=[r.w,r.l].sort().join('|'),x=P.get(k)||{a:[r.w,r.l].sort(),w:{},p:{},g:0};x.g++;x.w[r.w]=(x.w[r.w]||0)+1;x.p[r.w]=(x.p[r.w]||0)+r.pts;P.set(k,x);
+    const k=[r.w,r.l].sort().join('\n'),x=P.get(k)||{a:[r.w,r.l].sort(),w:{},p:{},g:0};x.g++;x.w[r.w]=(x.w[r.w]||0)+1;x.p[r.w]=(x.p[r.w]||0)+r.pts;P.set(k,x);
   }
   return{S,P};
 }
+/* Drei Listen: dieses Gerät (localStorage), eigene Räume und veröffentlichte Spiele (beide aus der Datenbank, siehe „Online-Ergebnisse“). */
+let sTab='local',sRoom='',board={list:[]},boardN=0;
+function openStats(){sTab=dbOn()&&mode==='online'&&net&&net.role!=='spec'?'rooms':'local';showTab();}
+function showTab(){if(sTab==='local'||!dbOn()){sTab='local';showStats();}else loadBoard();}
+async function loadBoard(){
+  const n=++boardN,put=b=>{if(n===boardN){board=b;if(b.load||(modalFn===showStats&&sTab!=='local'))showStats();}};
+  put({load:true,list:[]});
+  try{await dbFlush();put({list:sTab==='rooms'?await dbRooms(sRoom):await dbPublic()});}
+  catch(e){put({err:true,list:[]});}
+}
 function showStats(){
   modalFn=showStats;
-  const {S,P}=stats();
-  const nm=id=>esc(pname(id)||tr('deleted'));
+  const loc=sTab==='local',list=loc?results:board.list,rooms=sTab==='rooms'?myRooms():[];
+  const {S,P}=stats(list);
+  const nm=id=>esc(loc?pname(id)||tr('deleted'):id.slice(2));
   const rows=[...S.entries()].sort((a,b)=>b[1].w-a[1].w||b[1].p-a[1].p).map(([id,x])=>`<tr><td>${nm(id)}</td><td class="n">${x.g}</td><td class="n">${x.w}</td><td class="n">${x.g-x.w}</td><td class="n">${x.g?Math.round(x.w/x.g*100):0} %</td><td class="n">${x.p}</td></tr>`).join('');
   const vs=[...P.values()].sort((a,b)=>b.g-a.g).map(x=>{const [a,b]=x.a;return `<div class="vs"><b>${nm(a)}</b><span>${x.w[a]||0} : ${x.w[b]||0}</span><b>${nm(b)}</b><small>${x.g===1?tr('game1'):tr('gameN',x.g)} · ${tr('points')} ${x.p[a]||0} : ${x.p[b]||0}</small></div>`;}).join('');
   const kind=['',tr('k1'),tr('k2'),tr('k3')];
   const fmt=t=>new Date(t).toLocaleString(tr('loc'),{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
-  const lastG=results.slice(-12).reverse().map(r=>`<tr><td>${fmt(r.t)}</td><td>${tr('beats',nm(r.w),nm(r.l))}</td><td class="n">${kind[r.pts]} (${r.pts})</td></tr>`).join('');
+  const pubRow=r=>!r.key||!(r.pub||r.host)?'':`<div class="pub">${r.pub?`<span>🌍 ${tr('isPublic')}</span>`:''}<button class="ghost" data-pub="${esc(r.id)}">${tr(r.pub?'withdraw':'publish')}</button></div>`;
+  const lastG=list.slice(loc?-12:-20).reverse().map(r=>`<tr><td>${fmt(r.t)}</td><td>${tr('beats',nm(r.w),nm(r.l))}${pubRow(r)}</td><td class="n">${kind[r.pts]} (${r.pts})</td></tr>`).join('');
   $('mT').textContent=tr('stats');
-  $('mP').textContent=results.length?(results.length===1?tr('saved1'):tr('savedN',results.length)):tr('noGames');
+  $('mP').textContent=!loc?tr(sTab==='rooms'?'helpRooms':'helpPublic'):results.length?(results.length===1?tr('saved1'):tr('savedN',results.length)):tr('noGames');
   $('mH').textContent='';
-  $('mBtns').innerHTML=`<div class="res">${results.length?`<h3>${tr('rank')}</h3><div class="scroll"><table><thead><tr><th>${tr('player')}</th><th class="n">${tr('thGames')}</th><th class="n">${tr('thWins')}</th><th class="n">${tr('thLoss')}</th><th class="n">${tr('thRate')}</th><th class="n">${tr('points')}</th></tr></thead><tbody>${rows}</tbody></table></div>
-   <h3>${tr('h2h')}</h3>${vs}<h3>${tr('recent')}</h3><div class="scroll"><table><tbody>${lastG}</tbody></table></div>`:''}</div>
-   <button id="sx">${tr('close')}</button>${results.length?`<button id="sr" class="ghost">${tr('clearAll')}</button>`:''}`;
+  $('mBtns').innerHTML=(dbOn()?`<div class="tabs">${[['local','tabLocal'],['rooms','tabRooms'],['public','tabPublic']].map(([k,l])=>`<button class="ghost" data-tab="${k}" aria-pressed="${k===sTab}">${tr(l)}</button>`).join('')}</div>`:'')+
+   (rooms.length>1?`<div class="row"><select id="srm" aria-label="${tr('tabRooms')}"><option value="">${tr('allRooms')}</option>${rooms.map(r=>`<option value="${r.key}"${r.key===sRoom?' selected':''}>${esc(`${r.code} · ${r.name} · ${fmt(r.t)}`)}</option>`).join('')}</select></div>`:'')+
+   `<div class="res">${list.length?`<h3>${tr('rank')}</h3><div class="scroll"><table><thead><tr><th>${tr('player')}</th><th class="n">${tr('thGames')}</th><th class="n">${tr('thWins')}</th><th class="n">${tr('thLoss')}</th><th class="n">${tr('thRate')}</th><th class="n">${tr('points')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3>${tr('h2h')}</h3>${vs}<h3>${tr('recent')}</h3><div class="scroll"><table><tbody>${lastG}</tbody></table></div>`:loc?'':`<p class="empty" aria-live="polite">${tr(board.load?'loadRes':board.err?'errRes':sTab==='rooms'?'noRooms':'noPublic')}</p>`}</div>
+   <p class="err" id="se" aria-live="polite"></p>
+   <button id="sx">${tr('close')}</button>${!loc&&!board.load?`<button id="sl" class="ghost">${tr('reload')}</button>`:''}${loc&&results.length?`<button id="sr" class="ghost">${tr('clearAll')}</button>`:''}`;
   $('sx').onclick=closeModal;
   const sr=$('sr');if(sr)sr.onclick=()=>{if(sr.dataset.c){results=[];LS('results',results);showStats();}else{sr.dataset.c=1;sr.textContent=tr('sure');}};
+  $('mBtns').querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{sTab=el.dataset.tab;showTab();});
+  if($('sl'))$('sl').onclick=loadBoard;
+  if($('srm'))$('srm').onchange=e=>{sRoom=e.target.value;loadBoard();};
+  $('mBtns').querySelectorAll('[data-pub]').forEach(el=>el.onclick=async()=>{
+    const r=board.list.find(x=>x.id===el.dataset.pub);if(!r)return;el.disabled=true;
+    try{await dbPublish(r.key,r.id,r.rec,!r.pub);r.pub=!r.pub;if(modalFn===showStats)showStats();}
+    catch(e){el.disabled=false;if($('se'))$('se').textContent=tr('errPub');}
+  });
   $('modal').hidden=false;$('sx').focus();
 }
 /* Installation als Web-App: nur auf der veröffentlichten Seite, nicht in der APK (file:), nicht im Claude-Artifact und nicht in der schon installierten Web-App. */
@@ -734,7 +769,7 @@ if(SITE&&'serviceWorker'in navigator){
 }
 function showMenu(canResume){
   const mf=()=>showMenu(canResume);
-  const b=[{l:tr('modeBot',tr('easy')),f:()=>setup('bot','easy')},{l:tr('modeBot',tr('hard')),f:()=>setup('bot','hard')},{l:tr('modePvp'),f:()=>setup('pvp','hard')},{l:tr('online'),f:()=>onlineSetup()},{l:tr('viewResults'),ghost:true,f:showStats}];
+  const b=[{l:tr('modeBot',tr('easy')),f:()=>setup('bot','easy')},{l:tr('modeBot',tr('hard')),f:()=>setup('bot','hard')},{l:tr('modePvp'),f:()=>setup('pvp','hard')},{l:tr('online'),f:()=>onlineSetup()},{l:tr('viewResults'),ghost:true,f:openStats}];
   if(canResume)b.push({l:tr('resume'),ghost:true,f:()=>{}});
   modal(tr('newGame'),tr('choose'),b,tr('howto'));mf.isMenu=true;modalFn=mf;
   $('mBtns').querySelector('.langs').insertAdjacentHTML('beforebegin',canInstall()?`<button id="inst">📲 ${tr('inst')}</button>`:'');
@@ -743,8 +778,77 @@ function showMenu(canResume){
 function showOver(){
   const kind=tr('over'+G.pts);
   const nx=mode!=='online'||net?.role==='host'?[{l:tr('next'),f:()=>{newGame();render();}}]:[];
-  modal(tr('wins',name(G.winner)),`${kind} ${tr('score',score[0],score[1])}`+(nx.length?'':' '+tr('hostOnly')),[...nx,{l:tr('viewResults'),ghost:true,f:showStats},{l:tr('menu'),ghost:true,f:()=>showMenu(false)}]);modalFn=showOver;
+  modal(tr('wins',name(G.winner)),`${kind} ${tr('score',score[0],score[1])}`+(nx.length?'':' '+tr('hostOnly')),[...nx,{l:tr('viewResults'),ghost:true,f:openStats},{l:tr('menu'),ghost:true,f:()=>showMenu(false)}]);modalFn=showOver;
+  const o=mode==='online'&&net?.last;if(!o)return;
+  $('mBtns').querySelector('.langs').insertAdjacentHTML('beforebegin',`<button id="opub" class="ghost"${o.busy?' disabled':''}>🌍 ${tr(o.on?'withdraw':'publishRes')}</button><p class="err" id="oerr" aria-live="polite">${o.err?tr('errPub'):o.on?tr('isPublic')+' ✓':''}</p>`);
+  $('opub').onclick=async()=>{
+    const again=()=>{if(modalFn===showOver&&!$('modal').hidden&&net?.last===o)showOver();};
+    o.busy=true;o.err=false;again();
+    try{await dbPublish(o.key,o.id,o.rec,!o.on);o.on=!o.on;}catch(e){o.err=true;}
+    o.busy=false;again();
+  };
 }
+
+/* ---------- Online-Ergebnisse (Firebase Realtime Database über REST, ohne Anmeldung) ----------
+   rooms/<Schlüssel>/<Spiel>  Spiele eines Raums. Den geheimen Zufallsschlüssel würfelt der Host und schickt ihn nach dem Spiel an den Mitspieler.
+   public/<Spiel>             veröffentlichte Spiele, für alle lesbar.
+   proof/<Spiel>              "<Schlüssel>:1|0", für niemanden lesbar: belegt, dass die Freigabe aus dem Raum kommt.
+   Zugriffsregeln: database.rules.json. DB leer = nur die Liste auf dem Gerät. */
+const DB='https://backgammon-2287f-default-rtdb.europe-west1.firebasedatabase.app',dbOn=()=>!!DB&&!window.claude;
+const isKey=k=>typeof k==='string'&&/^[0-9a-f]{32}$/.test(k),lsList=k=>{const v=LS(k);return Array.isArray(v)?v:[];};
+const mkKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const myRooms=()=>lsList('rooms').filter(r=>r&&isKey(r.key));
+function addRoom(key,code,nameHost,host){
+  if(isKey(key))LS('rooms',[{key,code:normCode(code),name:String(nameHost||'').slice(0,24),host,t:Date.now()},...myRooms().filter(r=>r.key!==key)].slice(0,100));
+}
+async function dbReq(path,method='GET',body,query=''){
+  const r=await fetch(`${DB}/${path}.json${query}`,{method,cache:'no-store',signal:AbortSignal.timeout?.(15000),body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw Object.assign(new Error('db '+r.status),{status:r.status});
+  return r.json();
+}
+/* Warteschlange: ohne Netz bleibt ein Ergebnis liegen und geht beim nächsten Mal raus. Läuft nacheinander und wirft nie. */
+let flushing=Promise.resolve();
+const dbFlush=()=>flushing=flushing.then(async()=>{
+  if(!dbOn())return;
+  for(const q of lsList('queue')){
+    const path=`rooms/${q.key}/${q.id}`;
+    try{
+      try{await dbReq(path,'PUT',q.rec);}
+      catch(e){if(e.status!==401||!await dbReq(path))throw e;}   /* schon da: beim letzten Mal ging nur die Antwort verloren */
+      LS('queue',lsList('queue').filter(x=>x.id!==q.id));
+    }catch(e){if(!e.status)return;console.warn('Ergebnis nicht hochgeladen',e);}
+  }
+});
+function dbSubmit(key,id,rec){LS('queue',[...lsList('queue'),{key,id,rec}].slice(-500));return dbFlush();}
+/* Daten aus dem Netz nie ungeprüft übernehmen; älteste zuerst wie bei den Ergebnissen auf dem Gerät. */
+function dbList(data,extra){
+  return Object.entries(data&&typeof data==='object'?data:{}).map(([id,g])=>{
+    const t=Date.parse(g?.date),pts=g?.points;
+    if(!t||![1,2,3].includes(pts)||typeof g.winner!=='string'||typeof g.loser!=='string')return null;
+    const rec={date:g.date,winner:g.winner.slice(0,24),loser:g.loser.slice(0,24),points:pts};
+    return{id,t,w:'n:'+rec.winner,l:'n:'+rec.loser,pts,pub:g.pub===true,rec,...extra};
+  }).filter(Boolean).sort((a,b)=>a.t-b.t);
+}
+async function dbRooms(key){
+  const l=await Promise.all(myRooms().filter(r=>!key||r.key===key).slice(0,30).map(async r=>dbList(await dbReq('rooms/'+r.key),{key:r.key,host:r.host})));
+  return l.flat().sort((a,b)=>a.t-b.t);
+}
+const dbPublic=async()=>dbList(await dbReq('public','GET',undefined,'?orderBy="date"&limitToLast=1000'));
+async function dbPublish(key,id,rec,on){
+  await dbFlush();   /* das Spiel muss erst im Raum stehen */
+  await dbReq('','PATCH',{['public/'+id]:on?rec:null,['proof/'+id]:key+':'+(on?1:0),[`rooms/${key}/${id}/pub`]:on});
+}
+/* Nur der Host lädt hoch, damit jedes Spiel einmal in der Datenbank steht. */
+function hostResult(p,pts){
+  if(!dbOn())return;
+  const n=net,nm=[n.names[0]||I18N.de.white,n.names[1]||I18N.de.black].map(x=>String(x).slice(0,24));
+  if(nm[0].toLowerCase()===nm[1].toLowerCase())nm[1]=nm[1].slice(0,20)+' (2)';
+  const id=Date.now().toString(36)+mkKey().slice(0,12),rec={date:new Date().toISOString(),winner:nm[p],loser:nm[1-p],points:pts};
+  n.key=n.key||mkKey();n.last={key:n.key,id,rec,on:false,busy:false};
+  addRoom(n.key,n.code,n.names[0],true);dbSubmit(n.key,id,rec);sendKey(n);
+}
+const sendKey=n=>{if(n.key)send(n.guest,{t:'bd',key:n.key});};
+addEventListener('online',dbFlush);
 
 /* ---------- Online (PeerJS/WebRTC, ohne eigenen Server) ----------
    Wer den Raum eröffnet, ist "Host" und spielt Weiß; Mitspieler spielt Schwarz, alle weiteren schauen zu.
@@ -790,6 +894,7 @@ function netApply(d){
 }
 function netResult(p,pts){
   if(!net||net.role==='spec')return;
+  if(net.role==='host')hostResult(p,pts);
   const me=net.role==='host'?0:1,opp='net:'+(net.names[1-me]||tr(me?'white':'black'));
   let pl=players.find(x=>x.name.toLowerCase()===String(net.names[me]).toLowerCase());
   if(!pl){pl={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name:net.names[me]};players.push(pl);LS('players',players);}
@@ -821,7 +926,7 @@ function hostRoom(nameMe,err,tries=0){
         const nm=String(m.name||'').trim().slice(0,24)||tr('black');
         if(m.want==='play'&&(!n.guest||!n.guest.open)){
           n.guest=c;n.names[1]=nm;n.specs.delete(c);
-          send(c,{t:'wel',role:'guest',code,names:n.names,specN:n.specs.size});
+          send(c,{t:'wel',role:'guest',code,names:n.names,specN:n.specs.size});sendKey(n);
         }else{n.specs.add(c);send(c,{t:'wel',role:'spec',code,names:n.names,specN:n.specs.size,full:m.want==='play'});}
         send(c,stateMsg());netInfo();render();
       }else if(m.t==='st'&&c===n.guest&&G.turn===1&&G.phase!=='open'&&G.phase!=='over')netApply(m);
@@ -850,6 +955,7 @@ function joinRoom(code,want,nameMe,err){
         n.sig=stateSig();
         if(m.full)setTimeout(()=>modal(tr('invT',code),tr('seatTaken'),[{l:tr('ok'),f:()=>{}}]),50);}
       else if(m.t==='st'&&n.role!=='pending')netApply(m);
+      else if(m.t==='bd'&&n.role==='guest'&&dbOn())addRoom(m.key,code,n.names[0],false);
       else if(m.t==='nm'){n.names=m.names;n.specN=m.specN;render();}
     });
     c.on('close',()=>{if(net!==n||n.closing||c!==n.conn||n.role==='pending')return;lostRoom(n);});
@@ -924,6 +1030,7 @@ const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--ds
 ro.observe($('board'));
 buildBoard();
 applyLang();
+dbFlush();
 function boot(d){
   if(!d||!d.G){try{d=JSON.parse(localStorage.getItem('bg-holz-save')||'null');}catch(e){d=null;}if(d&&d.G?.phase==='over')d=null;}
   if(d&&d.mode==='online')d=null;
