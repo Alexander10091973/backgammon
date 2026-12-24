@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Backgammon</title>
-<meta name="claude:search" content="Ein Backgammon-Spiel im Browser auf einem Holzbrett mit leichtem 3D-Look und animierten Würfeln. Man spielt gegen einen Bot in zwei Stärken oder zu zweit an einem Bildschirm, oder online per Raumcode mit Zuschauern. Steine antippen, leuchtendes Ziel antippen, alle Steine heimbringen und abtragen. Auch bekannt als Tavla, Tavli oder Puff. Sprache umschaltbar: Deutsch, Englisch, Italienisch.">
+<meta name="claude:search" content="Ein Backgammon-Spiel im Browser auf einem Holzbrett mit leichtem 3D-Look und animierten Würfeln. Man spielt gegen einen Bot in zwei Stärken oder zu zweit an einem Bildschirm, oder online per Raumcode mit Zuschauern. Steine antippen, leuchtendes Ziel antippen, alle Steine heimbringen und abtragen. Auch bekannt als Tavla, Tavli oder Puff. Sprache umschaltbar: Deutsch, Englisch, Italienisch, Französisch, Chinesisch.">
 <meta name="theme-color" content="#24160d">
 <!-- Das Spiel ist schon dunkel: verhindert, dass Chrome/Samsung-Browser im Dunkelmodus Würfel und Felder automatisch abdunkeln -->
 <meta name="color-scheme" content="dark">
@@ -75,7 +75,7 @@ select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offse
 #lang{flex:0 0 auto;width:auto;min-height:44px;padding:0 8px;font:700 15px "Nunito Sans",sans-serif;background:linear-gradient(#6b4528,#4a2c16);color:var(--ink);border:1px solid #2c1708;box-shadow:0 3px 0 #1d0f05,0 6px 12px rgba(0,0,0,.3);cursor:pointer}
 #lang option{background:#3a2312;color:var(--ink)}
 @media(max-width:480px){header{gap:8px}header button,#lang{padding:0 11px;font-size:14px}}
-.langs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}.langs button{min-height:40px;padding:0 12px;font-size:14px}.langs button[aria-pressed="true"]{outline:2px solid #ffd36b}
+.langs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}.langs button{min-height:40px;padding:0 12px;font-size:14px}.langs button[aria-pressed="true"]{outline:2px solid #ffd36b}
 .err{color:#ffb38a;font-size:14px;min-height:1.2em;margin:0}
 .res h3{font:800 20px/1.1 Alegreya,serif;margin:18px 0 8px;color:#f6dfb0}
 .res table{width:100%;border-collapse:collapse;font-size:15px}
@@ -315,8 +315,8 @@ const name=p=>mode==='online'?(net?.names?.[p]||tr(p?'black':'white')):pname(G?.
 let pids=[null,null];
 
 /* ---------- Sprachen ----------
-   Neue Sprache hinzufügen: einen Block wie "en:{...}" kopieren, Kürzel (z. B. fr) und alle Texte übersetzen,
-   name = Name der Sprache in ihr selbst, short = Kurzform für die Kopfzeile, loc = Datumsformat (z. B. fr-FR).
+   Neue Sprache hinzufügen: einen Block wie "en:{...}" kopieren, Kürzel (z. B. es) und alle Texte übersetzen,
+   name = Name der Sprache in ihr selbst, short = Kurzform für die Kopfzeile, loc = Datumsformat (z. B. es-ES).
    Fehlende Texte fallen automatisch auf Deutsch zurück. Auswahlliste und Menü-Knöpfe entstehen von selbst. */
 const I18N={
 de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder aus',sndOn:'Ton an',sndOff:'Ton aus',stats:'Ergebnisse',newGame:'Neues Spiel',board:'Backgammon-Brett',undo:'Rückgängig',roll:'Würfeln',endTurn:'Zug beenden',next:'Nächstes Spiel',
@@ -372,14 +372,50 @@ it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio s�
  invT:'Stanza {0}',invP:'Manda il link giocatore al tuo avversario e il link spettatore a chi vuole guardare. Tieni aperta questa pagina mentre giocate.',linkPlay:'Link giocatore',linkWatch:'Link spettatore',share:'Condividi',copy:'Copia',copied:'Copiato!',invite:'Invita',ok:'Fatto',
  waitGuest:'In attesa dell’avversario … codice stanza {0}',waitTurn:'Tocca a {0} …',modeOn:'Online · stanza {0}',modeSpec:'Spettatore · stanza {0}',specs:'{0} guardano',spec1:'1 guarda',
  lost:'La connessione alla stanza si è interrotta.',reconnect:'Riconnetti',joinOpen:'Invito nella stanza {0}. Come vuoi partecipare?',seatTaken:'Entrambi i posti sono occupati – guardi la partita.',hostOnly:'La prossima partita la avvia chi ha aperto la stanza.',youSpec:'Stai guardando.',hostGone:'La stanza è stata chiusa.',
- over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',apk:'Scarica l’app Android',apkH:'Dopo il download apri il file e, se richiesto, consenti l’installazione da questa fonte.'}};
+ over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',apk:'Scarica l’app Android',apkH:'Dopo il download apri il file e, se richiesto, consenti l’installazione da questa fonte.'},
+fr:{name:'Français',fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer ou couper le son',sndOn:'Son activé',sndOff:'Son coupé',stats:'Résultats',newGame:'Nouvelle partie',board:'Plateau de backgammon',undo:'Annuler',roll:'Lancer',endTurn:'Fin du tour',next:'Partie suivante',
+ botEasy:'Bot Facile',botHard:'Bot Fort',bot:'Bot',you:'Toi',white:'Blanc',black:'Noir',easy:'Facile',hard:'Fort',
+ tie:'Égalité ({0}:{1}) – relance les dés.',starts:'Premier à jouer : {0}, avec {1} et {2}.',botNo:'Le bot ne peut pas jouer.',pips:'Pips {0} · sortis {1}',modeBot:'Contre le bot · {0}',modePvp:'2 joueurs sur un appareil',
+ opening:'Lancer initial : chaque camp lance un dé, le plus grand nombre commence.',turnRoll:'À jouer : {0} – lance les dés.',botRolls:'Le bot lance les dés …',skip:'Aucun lancer utile ({0}) – tour passé.',skipped:'Tour passé : {0}.',rolling:'Les dés roulent …',botMoves:'Le bot joue …',
+ pickChecker:'Choisis le pion à déplacer.',pickTarget:'Touche une case d’arrivée lumineuse.',noMove:'Aucun coup possible – termine ton tour.',allUsed:'Tous les dés sont joués – termine ton tour.',won:'Victoire : {0}.',wins:'Victoire : {0} !',
+ whoPvp:'Qui joue ?',whoBot:'Qui joue contre le bot ?',helpPvp:'Choisis les deux joueurs ou ajoutes-en de nouveaux. Les résultats sont enregistrés pour chaque joueur.',helpBot:'Choisis ton joueur ou ajoutes-en un nouveau. Les résultats sont enregistrés.',
+ pickPlayer:'Choisir un joueur …',newPlayer:'Nouveau joueur : nom',newPlayerA:'Nom du nouveau joueur',create:'Ajouter',startGame:'Commencer la partie',back:'Retour',
+ errName:'Saisis un nom.',errBot:'Ce nom est réservé au bot.',errDup:'Ce nom existe déjà.',created:'Joueur ajouté : {0}.',errPick:'Choisis un joueur pour chaque camp.',errFirst:'Ajoute d’abord un joueur.',errSame:'Choisis deux joueurs différents.',
+ deleted:'Joueur supprimé',beats:'{0} bat {1}',k1:'Victoire',k2:'Gammon',k3:'Backgammon',game1:'1 partie',gameN:'{0} parties',saved1:'1 partie enregistrée sur cet appareil.',savedN:'{0} parties enregistrées sur cet appareil.',
+ noGames:'Aucune partie enregistrée pour l’instant. Dès qu’une partie avec des noms de joueurs se termine, elle apparaît ici.',rank:'Classement',player:'Joueur',thGames:'Parties',thWins:'Vict.',thLoss:'Déf.',thRate:'Taux',points:'Points',
+ h2h:'Face-à-face',recent:'Dernières parties',close:'Fermer',clearAll:'Supprimer tous les résultats',sure:'Vraiment tout supprimer ? Touche encore une fois',viewResults:'Voir les résultats',resume:'Continuer',choose:'Choisis contre qui tu joues.',
+ howto:'Comment jouer : lance les dés, touche un pion lumineux, puis la case d’arrivée. Blanc va de 24 à 1 et sort ses pions en bas à droite, Noir fait l’inverse. Le premier à sortir ses 15 pions gagne.',
+ online:'Jouer en ligne',searching:'Recherche du salon {0} … L’appareil qui a ouvert le salon doit garder la page du jeu ouverte (pas seulement la messagerie).',errIce:'Le salon a été trouvé, mais la connexion directe ne fonctionne pas. Connectez les deux appareils au Wi-Fi ou réessayez.',waitOpen:'Connecté ! {0} va faire le lancer initial – ensuite, la partie commence.',openHost:'Ton adversaire est là ! Touche Lancer pour le lancer initial.',onHere:'Les parties en ligne ne fonctionnent pas dans cet aperçu. Ouvre le jeu avec ce lien et ouvres-y un salon :',onlineTag:'en ligne',onP:'À deux par internet, chacun sur son appareil. D’autres personnes peuvent regarder, sans limite de nombre.',yourName:'Ton nom',hostRoom:'Ouvrir un salon',codePh:'Code du salon, p. ex. K7P2Q',codeA:'Code du salon',join:'Jouer',watch:'Regarder',orJoin:'Ou rejoindre un salon :',
+ connecting:'Connexion …',errNet:'Pas de connexion au serveur de mise en relation. Vérifie ta connexion internet et réessaie.',errRoom:'Salon {0} introuvable. Vérifie le code – l’appareil qui a ouvert le salon doit garder la page ouverte.',errCode:'Saisis un code de salon.',errRtc:'Ce navigateur ne prend pas en charge WebRTC.',
+ invT:'Salon {0}',invP:'Envoie le lien joueur à ton adversaire et le lien spectateur à tous ceux qui veulent regarder. Garde cette page ouverte pendant la partie.',linkPlay:'Lien joueur',linkWatch:'Lien spectateur',share:'Partager',copy:'Copier',copied:'Copié !',invite:'Inviter',ok:'Terminé',
+ waitGuest:'En attente d’un adversaire … code du salon {0}',waitTurn:'Au tour de {0} …',modeOn:'En ligne · salon {0}',modeSpec:'Spectateur · salon {0}',specs:'{0} spectateurs',spec1:'1 spectateur',
+ lost:'La connexion au salon a été perdue.',reconnect:'Se reconnecter',joinOpen:'Invitation au salon {0}. Comment veux-tu participer ?',seatTaken:'Les deux places sont prises – tu regardes la partie.',hostOnly:'La partie suivante est lancée par la personne qui a ouvert le salon.',youSpec:'Tu regardes la partie.',hostGone:'Le salon a été fermé.',
+ over1:'Victoire simple – 1 point.',over2:'Gammon – 2 points !',over3:'Backgammon – 3 points !',score:'Score {0} : {1}.',menu:'Menu',loc:'fr-FR',apk:'Télécharger l’appli Android',apkH:'Après le téléchargement, ouvre le fichier et, si on te le demande, autorise l’installation depuis cette source.'},
+zh:{name:'简体中文',fsA:'全屏',short:'中文',lang:'语言',sndA:'打开或关闭声音',sndOn:'声音开',sndOff:'声音关',stats:'战绩',newGame:'新游戏',board:'双陆棋棋盘',undo:'撤销',roll:'掷骰子',endTurn:'结束回合',next:'下一局',
+ botEasy:'电脑（简单）',botHard:'电脑（困难）',bot:'电脑',you:'你',white:'白方',black:'黑方',easy:'简单',hard:'困难',
+ tie:'点数相同（{0}:{1}），请重新掷骰子。',starts:'{0}先走，点数为 {1} 和 {2}。',botNo:'电脑无棋可走。',pips:'剩余步数 {0} · 已移出 {1}',modeBot:'对战电脑 · {0}',modePvp:'双人同屏对战',
+ opening:'开局掷骰：双方各掷一颗骰子，点数大的先走。',turnRoll:'轮到{0}，请掷骰子。',botRolls:'电脑正在掷骰子……',skip:'{0}掷出任何点数都无法走棋，自动跳过。',skipped:'已跳过：{0}。',rolling:'骰子滚动中……',botMoves:'电脑正在走棋……',
+ pickChecker:'请选择要移动的棋子。',pickTarget:'请点击发亮的目标位置。',noMove:'无棋可走，请结束回合。',allUsed:'骰子点数已用完，请结束回合。',won:'{0}获胜。',wins:'{0}获胜！',
+ whoPvp:'谁来玩？',whoBot:'谁来挑战电脑？',helpPvp:'请选择两位玩家，或添加新玩家。战绩会按玩家分别保存。',helpBot:'请选择你的玩家，或添加新玩家。战绩会自动保存。',
+ pickPlayer:'选择玩家……',newPlayer:'新玩家名字',newPlayerA:'新玩家的名字',create:'添加',startGame:'开始游戏',back:'返回',
+ errName:'请输入名字。',errBot:'这个名字是电脑专用的。',errDup:'这个名字已存在。',created:'已添加{0}。',errPick:'请为双方各选择一位玩家。',errFirst:'请先添加一位玩家。',errSame:'请选择两位不同的玩家。',
+ deleted:'已删除的玩家',beats:'{0} 战胜 {1}',k1:'单倍胜',k2:'双倍胜',k3:'三倍胜',game1:'1 局',gameN:'{0} 局',saved1:'本设备已保存 1 局。',savedN:'本设备已保存 {0} 局。',
+ noGames:'还没有保存的对局。使用玩家名字下完一局后，结果会显示在这里。',rank:'排行榜',player:'玩家',thGames:'局数',thWins:'胜',thLoss:'负',thRate:'胜率',points:'积分',
+ h2h:'交手记录',recent:'最近对局',close:'关闭',clearAll:'删除所有战绩',sure:'确定全部删除吗？请再点一次',viewResults:'查看战绩',resume:'继续游戏',choose:'请选择对手。',
+ howto:'玩法：先掷骰子，点击发亮的棋子，再点击目标位置。白方从 24 走向 1，在右下方移出棋子，黑方方向相反。最先移出全部 15 枚棋子的一方获胜。',
+ online:'在线对战',searching:'正在查找房间 {0}……创建房间的设备必须保持游戏页面打开（不能只停留在聊天软件）。',errIce:'已找到房间，但无法建立直接连接。请双方都连接 Wi-Fi，或再试一次。',waitOpen:'已连接！等待{0}开局掷骰，随后游戏开始。',openHost:'对手已加入！请点击“掷骰子”进行开局掷骰。',onHere:'此预览中无法进行在线对战。请通过以下链接打开游戏，并在那里创建房间：',onlineTag:'在线',onP:'两人通过互联网对战，各用各的设备。观战人数不限。',yourName:'你的名字',hostRoom:'创建房间',codePh:'房间号，例如 K7P2Q',codeA:'房间号',join:'加入对战',watch:'仅观战',orJoin:'或加入已有房间：',
+ connecting:'正在连接……',errNet:'无法连接到匹配服务器。请检查网络后重试。',errRoom:'找不到房间 {0}。请检查房间号，创建房间的设备必须保持页面打开。',errCode:'请输入房间号。',errRtc:'此浏览器不支持 WebRTC。',
+ invT:'房间 {0}',invP:'请把玩家链接发给对手，把观战链接发给想观看的人。对战期间请保持此页面打开。',linkPlay:'玩家链接',linkWatch:'观战链接',share:'分享',copy:'复制',copied:'已复制！',invite:'邀请',ok:'完成',
+ waitGuest:'正在等待对手……房间号 {0}',waitTurn:'轮到{0}……',modeOn:'在线 · 房间 {0}',modeSpec:'观战 · 房间 {0}',specs:'{0} 人观战',spec1:'1 人观战',
+ lost:'与房间的连接已断开。',reconnect:'重新连接',joinOpen:'邀请你进入房间 {0}。你想如何加入？',seatTaken:'两个席位都已有人，你将观战。',hostOnly:'下一局由创建房间的人开始。',youSpec:'你正在观战。',hostGone:'房间已关闭。',
+ over1:'单倍胜，得 1 分。',over2:'双倍胜（Gammon），得 2 分！',over3:'三倍胜（Backgammon），得 3 分！',score:'比分 {0} : {1}。',menu:'菜单',loc:'zh-CN',apk:'下载安卓应用',apkH:'下载完成后打开文件，如有提示，请允许安装来自此来源的应用。'}};
 let lang=(()=>{try{const v=JSON.parse(localStorage.getItem('bg-holz-lang')||'null');if(I18N[v])return v;}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return I18N[n]?n:'de';})();
 const tr=(k,...a)=>(I18N[lang][k]??I18N.de[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const msgT=m=>!m?'':typeof m==='string'?m:m[0]==='starts'?tr('starts',name(m[1]),m[2],m[3]):m[0]==='skipped'?tr('skipped',name(m[1])):tr(...m);
 let modalFn=null;
 $('lang').innerHTML=Object.keys(I18N).map(k=>`<option value="${k}">${I18N[k].short||k.toUpperCase()}</option>`).join('');
 function applyLang(){
-  document.documentElement.lang=lang;$('lang').value=lang;$('lang').setAttribute('aria-label',tr('lang'));
+  document.documentElement.lang=lang==='zh'?'zh-CN':lang;$('lang').value=lang;$('lang').setAttribute('aria-label',tr('lang'));
   $('snd').textContent=tr(sound?'sndOn':'sndOff');$('snd').setAttribute('aria-label',tr('sndA'));$('fs').setAttribute('aria-label',tr('fsA'));$('fs').title=tr('fsA');
   $('stats').textContent=tr('stats');$('inv').textContent=tr('invite');$('menu').textContent=tr('newGame');$('undo').textContent=tr('undo');$('svg').setAttribute('aria-label',tr('board'));
 }

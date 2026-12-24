@@ -14,9 +14,9 @@ Die Datei liegt in `downloads/Backgammon.apk` und wird mit der Seite veröffentl
 
 ## Sprachen
 
-Das Spiel kann Deutsch, Englisch und Italienisch (Umschalter oben rechts und im Menü, die Wahl wird gespeichert).
-Neue Sprache: in `web/index.html` im Objekt `I18N` einen Block wie `en:{...}` kopieren, das Kürzel ändern (z. B. `fr`)
-und die Texte übersetzen. `name`, `short` und `loc` (Datumsformat, z. B. `fr-FR`) setzen. Fehlende Texte fallen auf Deutsch zurück;
+Das Spiel kann Deutsch, Englisch, Italienisch, Französisch und vereinfachtes Chinesisch (Umschalter oben rechts und im Menü, die Wahl wird gespeichert).
+Neue Sprache: in `web/index.html` im Objekt `I18N` einen Block wie `en:{...}` kopieren, das Kürzel ändern (z. B. `es`)
+und die Texte übersetzen. `name`, `short` und `loc` (Datumsformat, z. B. `es-ES`) setzen. Fehlende Texte fallen auf Deutsch zurück;
 Auswahlliste und Menü-Knöpfe erscheinen automatisch.
 
 ## Online-Modus
