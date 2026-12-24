@@ -8,13 +8,13 @@
 
 ## Als App installieren
 
-Auf der Webseite im Menü *App installieren* antippen (iPhone: Safari → Teilen → *Zum Home-Bildschirm*).
+Auf Handys steht im Menü immer der Knopf *App installieren*. Er zeigt je nach Gerät die direkte Installation, die Schritte für Safari und auf Android zusätzlich die APK.
 Diese Web-App (`web/manifest.webmanifest`, `web/sw.js`, `web/icons/`) lädt beim Start immer die neueste Webseite und braucht
 deshalb keine eigenen Updates: ein Push auf `main` genügt. Ohne Internet startet die zuletzt geladene Version.
 
 ## Android-APK herunterladen
 
-Android-Browser bekommen im Menü zusätzlich die APK als Link angeboten. Sie ist eine eigene App und aktualisiert sich **nicht** von selbst.
+Android-Browser bekommen unter *App installieren* auch die APK angeboten. Sie ist eine eigene App und aktualisiert sich **nicht** von selbst.
 Die Datei liegt in `downloads/Backgammon.apk` und wird mit der Seite veröffentlicht: nach jedem APK-Build
 (immer mit demselben Signierschlüssel, sonst klappt kein Update) dorthin kopieren.
 

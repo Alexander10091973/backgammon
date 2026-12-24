@@ -94,7 +94,7 @@ select:focus-visible,input:focus-visible{outline:3px solid #fff3c4;outline-offse
 .vs small{grid-column:1/-1;color:var(--mut);text-align:center;font-size:13px;margin-top:-4px}
 .code{font:800 44px/1 Alegreya,serif;letter-spacing:.12em;text-align:center;color:#f6dfb0;margin:4px 0 6px}
 .lk{font-weight:700;margin-top:4px}
-a.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;padding:0 14px;font-weight:700;color:#2a1708;background:linear-gradient(#f5d58a,#d39a3a 60%,#a8721f);border:1px solid #6e4710;text-decoration:none;overflow-wrap:anywhere;text-align:center}.sub{margin:6px 0 0!important;color:var(--mut)}.sub a{color:#f0c878}.langs+*{margin-top:0}#mH:not(:empty){margin-top:24px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;padding:0 14px;font-weight:700;color:#2a1708;background:linear-gradient(#f5d58a,#d39a3a 60%,#a8721f);border:1px solid #6e4710;text-decoration:none;overflow-wrap:anywhere;text-align:center}.sub{margin:6px 0 0!important;color:var(--mut)}.steps{margin:0;padding-inline-start:1.4em;display:grid;gap:6px}#mH:not(:empty){margin-top:24px}
 #mBtns .row input[readonly]{font-size:14px}
 .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
 /* Querformat am Handy: Brett links in voller Höhe, kompakte Leiste rechts */
@@ -341,7 +341,7 @@ de:{name:'Deutsch',fsA:'Vollbild',short:'DE',lang:'Sprache',sndA:'Ton an oder au
  invT:'Raum {0}',invP:'Schick den Spieler-Link an deinen Mitspieler und den Zuschauer-Link an alle, die zuschauen sollen. Lass diese Seite offen, solange gespielt wird.',linkPlay:'Spieler-Link',linkWatch:'Zuschauer-Link',share:'Teilen',copy:'Kopieren',copied:'Kopiert!',invite:'Einladen',ok:'Fertig',
  waitGuest:'Warte auf Mitspieler … Raumcode {0}',waitTurn:'{0} ist am Zug …',modeOn:'Online · Raum {0}',modeSpec:'Zuschauer · Raum {0}',specs:'{0} schauen zu',spec1:'1 schaut zu',
  lost:'Die Verbindung zum Raum ist abgebrochen.',reconnect:'Neu verbinden',joinOpen:'Einladung in Raum {0}. Wie möchtest du dabei sein?',seatTaken:'Beide Plätze sind belegt – du schaust zu.',hostOnly:'Das nächste Spiel startet, wer den Raum eröffnet hat.',youSpec:'Du schaust zu.',hostGone:'Der Raum wurde geschlossen.',
- over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE',apkH:'Nach dem Herunterladen die Datei öffnen und, falls gefragt, die Installation aus dieser Quelle erlauben.',inst:'App installieren',instH:'Die App hält sich selbst aktuell: Neue Versionen kommen automatisch.',instA:'App installieren: Im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen. Sie hält sich dann selbst aktuell.',instI:'App installieren: In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Sie hält sich dann selbst aktuell.',apkAlt:'Oder als APK-Datei herunterladen (ohne automatische Updates)'},
+ over1:'Einfacher Sieg – 1 Punkt.',over2:'Gammon – 2 Punkte!',over3:'Backgammon – 3 Punkte!',score:'Stand {0} : {1}.',menu:'Menü',loc:'de-DE',inst:'App installieren',instD:'Direkt installieren',instH:'Diese App hält sich selbst aktuell: Neue Versionen kommen automatisch.',instA:'Mit automatischen Updates: im Browser-Menü „App installieren“ oder „Zum Startbildschirm“ wählen. Nicht jeder Browser bietet das an.',apkI:'Klappt in jedem Browser auf Android, als APK-Datei:',apk1:'Unten auf „App herunterladen“ tippen. Falls der Browser warnt: „Trotzdem herunterladen“.',apk2:'Die geladene Datei „Backgammon.apk“ öffnen.',apk3:'Fragt Android nach „unbekannten Apps“: in den Einstellungen erlauben, zurückgehen und „Installieren“ tippen.',apk:'App herunterladen',apkN:'Die APK aktualisiert sich nicht von selbst. Für neue Versionen hier einfach noch einmal herunterladen und darüber installieren.',ios1:'Diese Seite in Safari öffnen.',ios2:'Auf das Teilen-Symbol tippen (Viereck mit Pfeil nach oben).',ios3:'„Zum Home-Bildschirm“ wählen und mit „Hinzufügen“ bestätigen.',instPC:'Backgammon als App auf diesem Computer installieren.',instOk:'Installation läuft. Das Symbol erscheint gleich auf dem Startbildschirm.',instNo:'Nicht installiert.'},
 en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on or off',sndOn:'Sound on',sndOff:'Sound off',stats:'Results',newGame:'New game',board:'Backgammon board',undo:'Undo',roll:'Roll',endTurn:'End turn',next:'Next game',
  botEasy:'Bot Easy',botHard:'Bot Hard',bot:'Bot',you:'You',white:'White',black:'Black',easy:'Easy',hard:'Hard',
  tie:'Tie ({0}:{1}) – roll again.',starts:'{0} starts with {1} and {2}.',botNo:'The bot cannot move.',pips:'Pips {0} · borne off {1}',modeBot:'Against the bot · {0}',modePvp:'2 players on one device',
@@ -359,7 +359,7 @@ en:{name:'English',fsA:'Full screen',short:'EN',lang:'Language',sndA:'Sound on o
  invT:'Room {0}',invP:'Send the player link to your opponent and the spectator link to everyone who wants to watch. Keep this page open while you play.',linkPlay:'Player link',linkWatch:'Spectator link',share:'Share',copy:'Copy',copied:'Copied!',invite:'Invite',ok:'Done',
  waitGuest:'Waiting for an opponent … room code {0}',waitTurn:'{0} is moving …',modeOn:'Online · room {0}',modeSpec:'Spectator · room {0}',specs:'{0} watching',spec1:'1 watching',
  lost:'The connection to the room was lost.',reconnect:'Reconnect',joinOpen:'Invitation to room {0}. How do you want to join?',seatTaken:'Both seats are taken – you are watching.',hostOnly:'The person who opened the room starts the next game.',youSpec:'You are watching.',hostGone:'The room was closed.',
- over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB',apkH:'After the download, open the file and allow installing from this source if asked.',inst:'Install app',instH:'The app keeps itself up to date: new versions arrive automatically.',instA:'Install the app: in the browser menu choose “Install app” or “Add to Home screen”. It then keeps itself up to date.',instI:'Install the app: in Safari tap “Share”, then “Add to Home Screen”. It then keeps itself up to date.',apkAlt:'Or download it as an APK file (no automatic updates)'},
+ over1:'Single win – 1 point.',over2:'Gammon – 2 points!',over3:'Backgammon – 3 points!',score:'Score {0} : {1}.',menu:'Menu',loc:'en-GB',inst:'Install app',instD:'Install directly',instH:'This app keeps itself up to date: new versions arrive automatically.',instA:'With automatic updates: choose “Install app” or “Add to Home screen” in the browser menu. Not every browser offers this.',apkI:'Works in any browser on Android, as an APK file:',apk1:'Tap “Download app” below. If the browser warns you, choose “Download anyway”.',apk2:'Open the downloaded file “Backgammon.apk”.',apk3:'If Android asks about “unknown apps”: allow it in the settings, go back and tap “Install”.',apk:'Download app',apkN:'The APK does not update itself. For new versions, just download it here again and install it over the old one.',ios1:'Open this page in Safari.',ios2:'Tap the share icon (square with an arrow pointing up).',ios3:'Choose “Add to Home Screen” and confirm with “Add”.',instPC:'Install Backgammon as an app on this computer.',instOk:'Installing. The icon will appear on your home screen shortly.',instNo:'Not installed.'},
 it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio sì o no',sndOn:'Audio sì',sndOff:'Audio no',stats:'Risultati',newGame:'Nuova partita',board:'Tavola da backgammon',undo:'Annulla',roll:'Lancia',endTurn:'Fine turno',next:'Prossima partita',
  botEasy:'Bot Facile',botHard:'Bot Forte',bot:'Bot',you:'Tu',white:'Bianco',black:'Nero',easy:'Facile',hard:'Forte',
  tie:'Pareggio ({0}:{1}) – lancia di nuovo.',starts:'{0} inizia con {1} e {2}.',botNo:'Il bot non può muovere.',pips:'Punti {0} · fuori {1}',modeBot:'Contro il bot · {0}',modePvp:'2 giocatori su un dispositivo',
@@ -377,7 +377,7 @@ it:{name:'Italiano',fsA:'Schermo intero',short:'IT',lang:'Lingua',sndA:'Audio s�
  invT:'Stanza {0}',invP:'Manda il link giocatore al tuo avversario e il link spettatore a chi vuole guardare. Tieni aperta questa pagina mentre giocate.',linkPlay:'Link giocatore',linkWatch:'Link spettatore',share:'Condividi',copy:'Copia',copied:'Copiato!',invite:'Invita',ok:'Fatto',
  waitGuest:'In attesa dell’avversario … codice stanza {0}',waitTurn:'Tocca a {0} …',modeOn:'Online · stanza {0}',modeSpec:'Spettatore · stanza {0}',specs:'{0} guardano',spec1:'1 guarda',
  lost:'La connessione alla stanza si è interrotta.',reconnect:'Riconnetti',joinOpen:'Invito nella stanza {0}. Come vuoi partecipare?',seatTaken:'Entrambi i posti sono occupati – guardi la partita.',hostOnly:'La prossima partita la avvia chi ha aperto la stanza.',youSpec:'Stai guardando.',hostGone:'La stanza è stata chiusa.',
- over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',apkH:'Dopo il download apri il file e, se richiesto, consenti l’installazione da questa fonte.',inst:'Installa l’app',instH:'L’app si aggiorna da sola: le nuove versioni arrivano automaticamente.',instA:'Per installare l’app: nel menu del browser scegli «Installa app» o «Aggiungi a schermata Home». Poi si aggiorna da sola.',instI:'Per installare l’app: in Safari tocca «Condividi», poi «Aggiungi alla schermata Home». Poi si aggiorna da sola.',apkAlt:'Oppure scarica il file APK (senza aggiornamenti automatici)'},
+ over1:'Vittoria semplice – 1 punto.',over2:'Gammon – 2 punti!',over3:'Backgammon – 3 punti!',score:'Punteggio {0} : {1}.',menu:'Menu',loc:'it-IT',inst:'Installa l’app',instD:'Installa direttamente',instH:'Questa app si aggiorna da sola: le nuove versioni arrivano automaticamente.',instA:'Con aggiornamenti automatici: nel menu del browser scegli «Installa app» o «Aggiungi a schermata Home». Non tutti i browser lo offrono.',apkI:'Funziona con qualsiasi browser su Android, come file APK:',apk1:'Tocca «Scarica l’app» qui sotto. Se il browser avvisa, scegli «Scarica comunque».',apk2:'Apri il file scaricato «Backgammon.apk».',apk3:'Se Android chiede delle «app sconosciute»: consenti nelle impostazioni, torna indietro e tocca «Installa».',apk:'Scarica l’app',apkN:'L’APK non si aggiorna da solo. Per le nuove versioni basta scaricarlo di nuovo qui e installarlo sopra.',ios1:'Apri questa pagina in Safari.',ios2:'Tocca l’icona Condividi (quadrato con freccia verso l’alto).',ios3:'Scegli «Aggiungi alla schermata Home» e conferma con «Aggiungi».',instPC:'Installa Backgammon come app su questo computer.',instOk:'Installazione in corso. L’icona apparirà a breve nella schermata Home.',instNo:'Non installata.'},
 fr:{name:'Français',fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer ou couper le son',sndOn:'Son activé',sndOff:'Son coupé',stats:'Résultats',newGame:'Nouvelle partie',board:'Plateau de backgammon',undo:'Annuler',roll:'Lancer',endTurn:'Fin du tour',next:'Partie suivante',
  botEasy:'Bot Facile',botHard:'Bot Fort',bot:'Bot',you:'Toi',white:'Blanc',black:'Noir',easy:'Facile',hard:'Fort',
  tie:'Égalité ({0}:{1}) – relance les dés.',starts:'Premier à jouer : {0}, avec {1} et {2}.',botNo:'Le bot ne peut pas jouer.',pips:'Pips {0} · sortis {1}',modeBot:'Contre le bot · {0}',modePvp:'2 joueurs sur un appareil',
@@ -395,7 +395,7 @@ fr:{name:'Français',fsA:'Plein écran',short:'FR',lang:'Langue',sndA:'Activer o
  invT:'Salon {0}',invP:'Envoie le lien joueur à ton adversaire et le lien spectateur à tous ceux qui veulent regarder. Garde cette page ouverte pendant la partie.',linkPlay:'Lien joueur',linkWatch:'Lien spectateur',share:'Partager',copy:'Copier',copied:'Copié !',invite:'Inviter',ok:'Terminé',
  waitGuest:'En attente d’un adversaire … code du salon {0}',waitTurn:'Au tour de {0} …',modeOn:'En ligne · salon {0}',modeSpec:'Spectateur · salon {0}',specs:'{0} spectateurs',spec1:'1 spectateur',
  lost:'La connexion au salon a été perdue.',reconnect:'Se reconnecter',joinOpen:'Invitation au salon {0}. Comment veux-tu participer ?',seatTaken:'Les deux places sont prises – tu regardes la partie.',hostOnly:'La partie suivante est lancée par la personne qui a ouvert le salon.',youSpec:'Tu regardes la partie.',hostGone:'Le salon a été fermé.',
- over1:'Victoire simple – 1 point.',over2:'Gammon – 2 points !',over3:'Backgammon – 3 points !',score:'Score {0} : {1}.',menu:'Menu',loc:'fr-FR',apkH:'Après le téléchargement, ouvre le fichier et, si on te le demande, autorise l’installation depuis cette source.',inst:'Installer l’appli',instH:'L’appli se met à jour toute seule : les nouvelles versions arrivent automatiquement.',instA:'Pour installer l’appli : dans le menu du navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Elle se met ensuite à jour toute seule.',instI:'Pour installer l’appli : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Elle se met ensuite à jour toute seule.',apkAlt:'Ou télécharger le fichier APK (sans mises à jour automatiques)'},
+ over1:'Victoire simple – 1 point.',over2:'Gammon – 2 points !',over3:'Backgammon – 3 points !',score:'Score {0} : {1}.',menu:'Menu',loc:'fr-FR',inst:'Installer l’appli',instD:'Installer directement',instH:'Cette appli se met à jour toute seule : les nouvelles versions arrivent automatiquement.',instA:'Avec mises à jour automatiques : dans le menu du navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Tous les navigateurs ne le proposent pas.',apkI:'Fonctionne avec tous les navigateurs sur Android, en fichier APK :',apk1:'Touche « Télécharger l’appli » ci-dessous. Si le navigateur affiche un avertissement, choisis « Télécharger quand même ».',apk2:'Ouvre le fichier téléchargé « Backgammon.apk ».',apk3:'Si Android parle d’« applis inconnues » : autorise-les dans les paramètres, reviens en arrière et touche « Installer ».',apk:'Télécharger l’appli',apkN:'L’APK ne se met pas à jour tout seul. Pour une nouvelle version, télécharge-le de nouveau ici et installe-le par-dessus.',ios1:'Ouvre cette page dans Safari.',ios2:'Touche l’icône Partager (carré avec une flèche vers le haut).',ios3:'Choisis « Sur l’écran d’accueil » et confirme avec « Ajouter ».',instPC:'Installer Backgammon comme appli sur cet ordinateur.',instOk:'Installation en cours. L’icône apparaîtra bientôt sur l’écran d’accueil.',instNo:'Non installée.'},
 zh:{name:'简体中文',fsA:'全屏',short:'中文',lang:'语言',sndA:'打开或关闭声音',sndOn:'声音开',sndOff:'声音关',stats:'战绩',newGame:'新游戏',board:'双陆棋棋盘',undo:'撤销',roll:'掷骰子',endTurn:'结束回合',next:'下一局',
  botEasy:'电脑（简单）',botHard:'电脑（困难）',bot:'电脑',you:'你',white:'白方',black:'黑方',easy:'简单',hard:'困难',
  tie:'点数相同（{0}:{1}），请重新掷骰子。',starts:'{0}先走，点数为 {1} 和 {2}。',botNo:'电脑无棋可走。',pips:'剩余步数 {0} · 已移出 {1}',modeBot:'对战电脑 · {0}',modePvp:'双人同屏对战',
@@ -413,7 +413,7 @@ zh:{name:'简体中文',fsA:'全屏',short:'中文',lang:'语言',sndA:'打开�
  invT:'房间 {0}',invP:'请把玩家链接发给对手，把观战链接发给想观看的人。对战期间请保持此页面打开。',linkPlay:'玩家链接',linkWatch:'观战链接',share:'分享',copy:'复制',copied:'已复制！',invite:'邀请',ok:'完成',
  waitGuest:'正在等待对手……房间号 {0}',waitTurn:'轮到{0}……',modeOn:'在线 · 房间 {0}',modeSpec:'观战 · 房间 {0}',specs:'{0} 人观战',spec1:'1 人观战',
  lost:'与房间的连接已断开。',reconnect:'重新连接',joinOpen:'邀请你进入房间 {0}。你想如何加入？',seatTaken:'两个席位都已有人，你将观战。',hostOnly:'下一局由创建房间的人开始。',youSpec:'你正在观战。',hostGone:'房间已关闭。',
- over1:'单倍胜，得 1 分。',over2:'双倍胜（Gammon），得 2 分！',over3:'三倍胜（Backgammon），得 3 分！',score:'比分 {0} : {1}。',menu:'菜单',loc:'zh-CN',apkH:'下载完成后打开文件，如有提示，请允许安装来自此来源的应用。',inst:'安装应用',instH:'应用会自动保持最新版本。',instA:'安装应用：在浏览器菜单中选择“安装应用”或“添加到主屏幕”，之后会自动更新。',instI:'安装应用：在 Safari 中点按“共享”，再选择“添加到主屏幕”，之后会自动更新。',apkAlt:'或下载 APK 文件（不会自动更新）'}};
+ over1:'单倍胜，得 1 分。',over2:'双倍胜（Gammon），得 2 分！',over3:'三倍胜（Backgammon），得 3 分！',score:'比分 {0} : {1}。',menu:'菜单',loc:'zh-CN',inst:'安装应用',instD:'直接安装',instH:'此应用会自动保持最新版本。',instA:'自动更新方式：在浏览器菜单中选择“安装应用”或“添加到主屏幕”。并非所有浏览器都提供此功能。',apkI:'适用于安卓上的任何浏览器（APK 文件）：',apk1:'点按下方的“下载应用”。如果浏览器发出警告，请选择“仍然下载”。',apk2:'打开下载的文件“Backgammon.apk”。',apk3:'如果安卓提示“未知应用”：请在设置中允许，然后返回并点按“安装”。',apk:'下载应用',apkN:'APK 不会自动更新。如需新版本，请在此重新下载并覆盖安装。',ios1:'在 Safari 中打开此页面。',ios2:'点按共享图标（带向上箭头的方框）。',ios3:'选择“添加到主屏幕”，然后点按“添加”确认。',instPC:'在这台电脑上将 Backgammon 安装为应用。',instOk:'正在安装，图标稍后会出现在主屏幕上。',instNo:'未安装。'}};
 let lang=(()=>{try{const v=JSON.parse(localStorage.getItem('bg-holz-lang')||'null');if(I18N[v])return v;}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return I18N[n]?n:'de';})();
 const tr=(k,...a)=>(I18N[lang][k]??I18N.de[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const msgT=m=>!m?'':typeof m==='string'?m:m[0]==='starts'?tr('starts',name(m[1]),m[2],m[3]):m[0]==='skipped'?tr('skipped',name(m[1])):tr(...m);
@@ -692,7 +692,7 @@ function showStats(){
 /* Installation als Web-App: nur auf der veröffentlichten Seite, nicht in der APK (file:), nicht im Claude-Artifact und nicht in der schon installierten Web-App. */
 const SITE=/(^|\.)github\.io$|^localhost$/.test(location.hostname),UA=navigator.userAgent;
 const AS_APP=navigator.standalone===true||['fullscreen','standalone'].some(m=>matchMedia(`(display-mode:${m})`).matches);
-const IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA);
+const IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA)||(/Linux/.test(UA)&&navigator.maxTouchPoints>0);   /* „Desktop-Website“ auf Android meldet sich als Linux mit Touchscreen */
 let instEv=null;
 const menuAgain=()=>{if(!$('modal').hidden&&modalFn?.isMenu)modalFn();};
 if(SITE&&!AS_APP){
@@ -700,15 +700,24 @@ if(SITE&&!AS_APP){
   addEventListener('appinstalled',()=>{instEv=null;menuAgain();});
 }
 async function install(){
-  const e=instEv;if(!e)return;
-  try{if(document.fullscreenElement)await document.exitFullscreen();await e.prompt();await e.userChoice;}catch(x){}
-  if(instEv===e)instEv=null;menuAgain();   /* das Angebot des Browsers gilt nur einmal */
+  const e=instEv;if(!e)return;let ok=false;
+  try{if(document.fullscreenElement)await document.exitFullscreen();await e.prompt();ok=(await e.userChoice).outcome==='accepted';}catch(x){}
+  if(instEv===e)instEv=null;   /* das Angebot des Browsers gilt nur einmal */
+  if(modalFn?.isInst){modalFn();$('mP').textContent=tr(ok?'instOk':'instNo');}
 }
-function installHTML(){
-  if(!SITE||AS_APP)return'';
-  let h=instEv?`<button id="inst" class="inst">${tr('inst')}</button><p class="sub">${tr('instH')}</p>`:IOS||ANDROID?`<p class="sub">${tr(IOS?'instI':'instA')}</p>`:'';
-  if(ANDROID)h+=`<p class="sub"><a href="Backgammon.apk" download="Backgammon.apk">${tr('apkAlt')}</a><br>${tr('apkH')}</p>`;
-  return h;
+/* Auf Handys gibt es den Knopf immer, weil der Browser selbst nicht immer etwas anbietet; am PC nur, wenn er es tut. */
+const canInstall=()=>SITE&&!AS_APP&&(IOS||ANDROID||!!instEv);
+function showInstall(back){
+  const steps=(...k)=>`<ol class="steps">${k.map(x=>`<li>${tr(x)}</li>`).join('')}</ol>`;
+  let h=instEv?`<button id="instD" class="inst">${tr('instD')}</button><p class="sub">${tr('instH')}</p>`:'';
+  if(IOS)h=steps('ios1','ios2','ios3')+`<p class="sub">${tr('instH')}</p>`;
+  else if(ANDROID)h+=(instEv?'':`<p class="sub">${tr('instA')}</p>`)+`<p class="sub">${tr('apkI')}</p>${steps('apk1','apk2','apk3')}<a class="btn" href="Backgammon.apk" download="Backgammon.apk">${tr('apk')}</a><p class="sub">${tr('apkN')}</p>`;
+  $('mT').textContent=tr('inst');$('mP').textContent=IOS||ANDROID?'':tr('instPC');$('mH').textContent='';
+  $('mBtns').innerHTML=h+`<button id="instX" class="ghost">${tr('back')}</button>`;
+  if($('instD'))$('instD').onclick=install;
+  $('instX').onclick=back;
+  modalFn=()=>showInstall(back);modalFn.isMenu=modalFn.isInst=true;
+  $('modal').hidden=false;$('modal').querySelector('.card').scrollTop=0;$('mBtns').querySelector('button,a').focus({preventScroll:true});
 }
 /* Selbst aktualisieren: Beim Start holt sw.js immer die neueste Seite. Lag die App nur im Hintergrund, wird beim Zurückkommen
    nachgesehen und neu geladen, aber nie in einem Online-Spiel, bei offenem Fenster oder nach Spielende. Der Spielstand bleibt erhalten. */
@@ -728,8 +737,8 @@ function showMenu(canResume){
   const b=[{l:tr('modeBot',tr('easy')),f:()=>setup('bot','easy')},{l:tr('modeBot',tr('hard')),f:()=>setup('bot','hard')},{l:tr('modePvp'),f:()=>setup('pvp','hard')},{l:tr('online'),f:()=>onlineSetup()},{l:tr('viewResults'),ghost:true,f:showStats}];
   if(canResume)b.push({l:tr('resume'),ghost:true,f:()=>{}});
   modal(tr('newGame'),tr('choose'),b,tr('howto'));mf.isMenu=true;modalFn=mf;
-  $('mBtns').querySelector('.langs').insertAdjacentHTML('beforebegin',installHTML());
-  const ib=$('inst');if(ib)ib.onclick=install;
+  $('mBtns').querySelector('.langs').insertAdjacentHTML('beforebegin',canInstall()?`<button id="inst">📲 ${tr('inst')}</button>`:'');
+  if($('inst'))$('inst').onclick=()=>showInstall(mf);
 }
 function showOver(){
   const kind=tr('over'+G.pts);
